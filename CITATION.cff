@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software or its numerical results, please cite the associated
+  manuscript.
+title: >-
+  Reproducibility artifact for Mismatch-Threshold ALOHA: Bifurcations,
+  Finite-Population Analysis, and Heterogeneous Estimation
+type: software
+version: 1.0.0-r2
+license: MIT
+authors:
+  - given-names: Ayodele
+    family-names: Lasisi
+  - given-names: Anurag
+    family-names: Sinha
+  - given-names: Yash
+    family-names: Varshney
+  - given-names: Vedansh
+    family-names: Saha
+    email: vedanshsaha13@gmail.com
+    affiliation: Lodha Genius, Ashoka University
+  - given-names: Saima Anwar
+    family-names: Lashari
+  - given-names: Ali M.
+    family-names: Aseere
+  - given-names: Aseel
+    family-names: Smerat
+keywords:
+  - age of incorrect information
+  - slotted ALOHA
+  - random access
+  - finite-population analysis
+  - Markov sources
+preferred-citation:
+  type: article
+  title: >-
+    Mismatch-Threshold ALOHA: Bifurcations, Finite-Population Analysis,
+    and Heterogeneous Estimation
+  authors:
+    - given-names: Ayodele
+      family-names: Lasisi
+    - given-names: Anurag
+      family-names: Sinha
+    - given-names: Yash
+      family-names: Varshney
+    - given-names: Vedansh
+      family-names: Saha
+      email: vedanshsaha13@gmail.com
+      affiliation: Lodha Genius, Ashoka University
+    - given-names: Saima Anwar
+      family-names: Lashari
+    - given-names: Ali M.
+      family-names: Aseere
+    - given-names: Aseel
+      family-names: Smerat
+  journal: Performance Evaluation
+  year: 2026

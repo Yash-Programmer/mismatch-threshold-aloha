@@ -1,0 +1,173 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\graphicspath{{./}}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{hyperref}
+\hypersetup{
+  hidelinks,
+  hypertexnames=false,
+  pdftitle={Mismatch-Threshold ALOHA: Bifurcations, Finite-Population Analysis, and Heterogeneous Estimation},
+  pdfauthor={Ayodele Lasisi; Anurag Sinha; Yash Varshney; Vedansh Saha; Saima Anwar Lashari; Ali M. Aseere; Aseel Smerat},
+  pdfkeywords={age of incorrect information, slotted ALOHA, random access, finite-population analysis, Markov sources}
+}
+\usepackage{cleveref}
+\usepackage{placeins}
+\usepackage{xcolor}
+\usepackage[pagewise,switch]{lineno}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\setlength{\emergencystretch}{2em}
+
+\ifdefined\cleanrevision
+  \newcommand{\rev}[1]{#1}
+  \newenvironment{revision}{}{}
+\else
+  \newcommand{\rev}[1]{{\color{blue}#1}}
+  \newenvironment{revision}{\color{blue}}{}
+\fi
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\crefname{observation}{Observation}{Observations}
+\Crefname{observation}{Observation}{Observations}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+
+\journal{Performance Evaluation}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{\rev{Mismatch-Threshold ALOHA: Bifurcations, Finite-Population Analysis, and Heterogeneous Estimation}}
+
+\author[aff1]{Ayodele Lasisi}
+\ead{alasisi@kku.edu.sa}
+\author[aff2,aff3]{Anurag Sinha\corref{cor1}}
+\ead{anuragsinha257@gmail.com}
+\author[aff4]{Yash Varshney}
+\ead{yash.gurukul12@gmail.com}
+\author[aff4]{Vedansh Saha}
+\ead{vedanshsaha13@gmail.com}
+\author[aff5]{Saima Anwar Lashari}
+\ead{s.lashari@seu.edu.sa}
+\author[aff1]{Ali M. Aseere}
+\ead{amg@kku.edu.sa}
+\author[aff6,aff7]{Aseel Smerat}
+\ead{smerat.202@gmail.com}
+
+\affiliation[aff1]{organization={Department of Computer Science, College of Computer Science, King Khalid University},
+  city={Abha}, country={Saudi Arabia}}
+\affiliation[aff2]{organization={Department of Computer Applications, Sri Satya Sai University of Technology and Medical Sciences (SSSUTMS)},
+  city={Sehore}, state={Madhya Pradesh}, country={India}}
+\affiliation[aff3]{organization={Department of Information Technology, Guru Ghasidas Vishwavidyalaya},
+  city={Bilaspur}, postcode={495009}, state={Chhattisgarh}, country={India}}
+\affiliation[aff4]{organization={Lodha Genius, Ashoka University},
+  addressline={Rajiv Gandhi Education City, Kundli, National Capital Region}, city={Sonipat}, postcode={131029}, state={Haryana}, country={India}}
+\affiliation[aff5]{organization={College of Computing and Informatics (CCI), Saudi Electronic University},
+  city={Riyadh}, postcode={11673}, country={Saudi Arabia}}
+\affiliation[aff6]{organization={Department of Biosciences, Saveetha School of Engineering, Saveetha Institute of Medical and Technical Sciences},
+  city={Chennai}, postcode={602105}, country={India}}
+\affiliation[aff7]{organization={Hourani Center for Applied Scientific Research, Al-Ahliyya Amman University},
+  city={Amman}, postcode={19328}, country={Jordan}}
+\cortext[cor1]{Corresponding author.}
+
+\begin{abstract}
+\begin{revision}
+Mismatch-duration thresholds are a low-complexity restriction of state-dependent random access for
+remote monitoring. For binary self-correcting Markov sources, we analyze Mismatch-Threshold ALOHA
+(MTA) under an explicit pre-access-cost/post-access-reset convention. We derive tagged-device
+stationary rewards and prove finite-network ergodicity. The first-order mean-field closure can have
+three equilibria; we parameterize all roots, derive the
+saddle-node conditions, and classify their stability. To repair its small-population bias, we
+construct an exact exchangeable occupancy reference and a scalable active-count closure that retains
+load fluctuations. In 12-replicate simulations for $n=50$, $100$, and $200$, the active-count method
+reduces median first-order error by $95.6\%$ and limits the maximum error to $1.82\%$; in the
+three-root regime it reproduces the bimodality of the unique finite stationary law. An
+estimator-aware vector extension for symmetric/asymmetric classes has median and maximum class-wise
+errors of $0.10\%$ and $1.29\%$. With tuning seeds separated from evaluation, active-count policy
+selection stays within a $1.83\%$ absolute observed gap of the simulation-selected finite-grid
+reference, whereas first-order selection misses by up to $297\%$. Relative to persistent reactive
+access, MTA reduces AoII by $22.6\%$--$23.8\%$ at $n=50$--$100$, but only $10.2\%$ at $n=1000$.
+Acknowledgement (ACK) erasure $0.2$ with five-slot delay raises fixed-policy AoII by $30.1\%$. Weighted-AoII tuning
+misses $84.2\%$ of completed critical events; detection tuning lowers this to $74.3\%$ at a cost of
+$2.96$ AoII slots. Thus the contribution is stability and finite-population analysis of a known
+restriction, with explicit operating, feedback, and event-reliability boundaries.
+\end{revision}
+\end{abstract}
+
+\begin{keyword}
+\rev{Age of incorrect information \sep Random access \sep Slotted ALOHA \sep Bifurcation \sep
+Finite-population analysis \sep Heterogeneous Markov sources \sep MAP estimation}
+\end{keyword}
+
+\end{frontmatter}
+
+\modulolinenumbers[5]
+\linenumbers
+
+\input{01_introduction}
+\input{02_related_work}
+\input{03_system_model}
+\input{04_problem_formulation}
+\input{05_analysis}
+\input{06_algorithm}
+\input{07_numerical_results}
+\input{08_conclusion}
+
+\FloatBarrier
+\section*{CRediT authorship contribution statement}
+\textbf{Ayodele Lasisi:} Conceptualization, Methodology, Supervision, Funding acquisition, Writing --
+review and editing. \textbf{Anurag Sinha:} Methodology, Formal analysis, Investigation, Writing --
+original draft. \textbf{Yash Varshney:} Software, Data curation, Validation, Visualization, Writing --
+original draft. \textbf{Vedansh Saha:} Software, Investigation, Validation. \textbf{Saima Anwar
+Lashari:} Conceptualization, Methodology, Supervision, Writing -- review and editing. \textbf{Ali M.
+Aseere:} Supervision, Funding acquisition, Writing -- review and editing. \textbf{Aseel Smerat:} Formal
+analysis, Investigation, Writing -- review and editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships
+that could have appeared to influence the work reported in this paper.
+
+\section*{Data availability}
+The exact source code, seed-level simulation data, derived summaries, tests, and figure-generation
+scripts supporting this paper are included with the submission as checksum-verified reproducibility
+artifact release \texttt{v1.0.0-r2}. Its manifest SHA-256, artifact identifier, and source/implementation
+hashes are recorded in the accompanying release documentation and identify the submitted version.
+A DOI-bearing public archive will be created for the version of record.
+
+\section*{Acknowledgements}
+The authors extend their appreciation to the Deanship of Research and Graduate Studies at King Khalid
+University for funding this work through Large Research Project under grant number RGP.2/473/47.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work, the authors used OpenAI Codex to assist with LaTeX formatting,
+language editing, literature organization, and initial simulation-code scaffolding. The authors
+reviewed and edited all outputs, independently verified the references, derivations, code, data, and
+reported results, and take full responsibility for the content of the publication.
+
+\nolinenumbers
+\bibliographystyle{elsarticle-num}
+\bibliography{refs,../literature/references_revision}
+
+\end{document}

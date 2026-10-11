@@ -1,0 +1,89 @@
+\begin{revision}
+\section{Related work and precise position}\label{sec:related}
+
+\paragraph{Threshold and state-dependent contention}
+AoI-dependent slotted ALOHA silences terminals below an age threshold; finite-population and
+large-system analyses already show load thinning, multiple roots, and one- or two-mode active-user
+behavior \cite{yavascan2021analysis,ahmetoglu2022mista,yang2023analysis,chen2022age}. Recent
+one-persistent analyses sharpen the threshold picture for homogeneous and heterogeneous populations
+\cite{dester2026analysis,dester2026deterministic}, while threshold thinning has also been studied for
+irregular repetition slotted ALOHA (IRSA) \cite{asgari2022performance}. Operation near unit offered load follows the classical ALOHA
+throughput and stabilization literature \cite{abramson1970aloha,roberts1975aloha,rivest1987network};
+it is not an MTA discovery.
+
+Closer semantic precedents are equally important. Chen, Liao, and Saeedi Bidokhti use an
+estimation-error trigger with feedback stabilization \cite{chen2021real}. Nayak et al. optimize a
+general decentralized AoII-indexed map over a collision channel \cite{nayak2023decentralized}; MTA is
+the restriction $\pi(\delta)=p\mathbf1\{\delta\ge\tau\}$. Zhang et al. optimize AoS thresholds,
+Chiariotti et al. combine distributed beliefs with goal-oriented medium access, and Mubarak and
+Vineeth use an AoII threshold with random transmission in IRSA
+\cite{zhang2026aos,chiariotti2026goal,mubarak2026threshold}. These works preclude protocol-first
+language. Adjacent goal-oriented designs trigger on age gain or locally estimated goal value and
+use decentralized adaptation or learning \cite{topbas2025goal,zhu2025age,chiariotti2026theory}; they
+reinforce the need to locate MTA as an analytically tractable restriction rather than a new policy
+class.
+
+\paragraph{Markov-source random access}
+Cocco, Munari, and Liva analyze symmetric and asymmetric two-state sources over slotted ALOHA using
+freshness, estimation entropy, D\&H, and MAP metrics \cite{cocco2023remote,cocco2023state}; Asgari et
+al. extend this line to joint model and state estimation \cite{asgari2025remote}. A subsequent
+renewal-reward analysis gives explicit state-estimation entropy and error expressions for random and
+reactive ALOHA \cite{asgari2026random}. Munari derives AoII, missed-detection, erroneous-interval,
+false-alarm, and event-detection measures under random, reactive, and hybrid access
+\cite{munari2024monitoring,munari2023remote}. Shao et al. give average AoII for slotted ALOHA and IRSA
+\cite{shao2023average}. Recent work also characterizes the AoII distribution in slotted ALOHA and
+optimizes random-access retransmissions for AoII \cite{mubarak2026distribution,pereira2026goal}.
+These are direct semantic precedents, but do not provide the mismatch-duration fold or the
+finite-count construction developed here.
+
+\paragraph{Reconstruction, scheduling, and resource accounting}
+State-aware reconstruction covers asymmetric Markov sources, remote actuation, and state-dependent
+costs \cite{salimnejad2023state,salimnejad2024real}; version innovation age extends the semantic
+vocabulary beyond state mismatch \cite{salimnejad2024version}. Centralized AoII control has threshold,
+multi-threshold, and unknown-source formulations
+\cite{maatouk2020age,cosandal2025multi,kriouile2026minimizing}, while uncertainty-of-information
+scheduling is estimator-aware \cite{chen2022uncertainty}. Point-to-point estimation work further
+optimizes joint age--state beliefs and push/pull thresholds \cite{cosandal2024joint,cosandal2026dual};
+recent preprints extend AoII analysis to generic discrete-time and general Markov sources
+\cite{bountrogiannis2026age,zanni2026age}. These estimator results expose the limitations of D\&H but
+do not solve decentralized collision coupling. Bonagura et al.'s
+adversarial AoII game is adjacent rather than a random-access protocol
+\cite{bonagura2025strategic}. Energy--spectral-efficiency accounting for MPR and IRSA
+\cite{razzaque2026comparison}, and energy/correctness analysis for harvesting random-access devices
+\cite{ngo2025information}, motivate but do not supply the semantic-correction energy metric used
+below. Imperfect-feedback studies show that ACK observations are themselves informative, while
+push--pull access links monitoring to anomaly reporting
+\cite{chiariotti2025peak,chiariotti2026goal,chiariotti2025push}.
+
+\linelabel{line:prior-table-start}
+\begin{table}[tbp]
+\centering
+\caption{Closest analytical precedents and the narrower position of this work.}
+\label{tab:prior-art}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{2.4cm}p{3.1cm}p{2.8cm}p{3.0cm}p{3.5cm}}
+\hline
+Work & Access trigger & Channel or estimator & Semantic metric & Relation to this work\\
+\hline
+Yavascan--Uysal \cite{yavascan2021analysis} & AoI threshold & Slotted ALOHA & AoI & Finite populations, multiple roots, threshold thinning\\
+Chen et al. \cite{chen2021real} & Estimation error threshold & Feedback-stabilized collision channel & Estimation error/AoI & Direct error-triggered precedent\\
+Cocco et al. \cite{cocco2023remote} & Random, reactive & Slotted ALOHA; D\&H/MAP & AoI, error, entropy & Estimator-aware Markov monitoring\\
+Munari \cite{munari2024monitoring} & Random, reactive, hybrid & Slotted ALOHA & AoII and event metrics & Closed-form AoII/detection precedent\\
+Shao et al. \cite{shao2023average} & Random access & Slotted ALOHA/IRSA & Average AoII & Closed-form AoII precedent\\
+Nayak et al. \cite{nayak2023decentralized} & General AoII-indexed map & Slotted ALOHA with feedback & AoII & Policy class strictly contains MTA\\
+Mubarak--Vineeth \cite{mubarak2026threshold} & AoII threshold & IRSA & Average AoII & Overlapping trigger, different MAC\\
+This work & Two-parameter mismatch-duration rule & Collision ALOHA; D\&H/OL-MAP & Pre-access AoII & Exact folds, occupancy/count correction, vector closure\\
+\hline
+\end{tabular}}
+\end{table}
+\linelabel{line:prior-table-end}
+
+\paragraph{Position of the contribution}
+\linelabel{line:related-position-start}We study a deliberately simple member of a known state-indexed class. The contribution is an
+exact self-correction-specific equilibrium parameterization and fold theorem, an exact finite
+occupancy reference with a validated active-count correction, and an estimator-aware heterogeneous
+class chain with a vector stability test. The scalar/finite-count theory retains D\&H and perfect own
+ACKs; the heterogeneous analysis compares OL-MAP under last-sample/elapsed-time information, and the
+experiments separately measure ACK impairment. Outcome-aware inference and general-policy optimality
+remain outside scope.\linelabel{line:related-position-end}
+\end{revision}

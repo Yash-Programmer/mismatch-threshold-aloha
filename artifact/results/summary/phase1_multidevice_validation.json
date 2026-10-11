@@ -1,0 +1,93 @@
+{
+  "phase": 1,
+  "timing_convention": "PRE_COST_POST_RESET_V1",
+  "purpose": "corrected-kernel multi-device analytical pilot",
+  "acceptance": {
+    "maximum_aoii_relative_error": 0.05,
+    "maximum_throughput_absolute_error": 0.03
+  },
+  "rows": [
+    {
+      "n": 20,
+      "a": 0.1,
+      "tau": 4,
+      "p": 0.1,
+      "replicas": 8,
+      "slots": 70000,
+      "burn": 10000,
+      "mean_field_root_count": 1,
+      "mean_field_q": 0.027745018422359102,
+      "mean_field_aoii": 2.9529534444294407,
+      "mean_field_throughput": 0.32511602530874684,
+      "simulation_aoii": {
+        "mean": 2.95278375,
+        "standard_deviation": 0.014510351415947375,
+        "ci95_low": 2.940652792636069,
+        "ci95_high": 2.9649147073639313
+      },
+      "simulation_throughput": {
+        "mean": 0.32545416666666666,
+        "standard_deviation": 0.001630287490471333,
+        "ci95_low": 0.32409121221636145,
+        "ci95_high": 0.32681712111697186
+      },
+      "aoii_relative_error": 5.746930483496726e-05,
+      "throughput_absolute_error": 0.0003381413579198189
+    },
+    {
+      "n": 50,
+      "a": 0.02,
+      "tau": 40,
+      "p": 0.1,
+      "replicas": 8,
+      "slots": 70000,
+      "burn": 10000,
+      "mean_field_root_count": 1,
+      "mean_field_q": 0.005975745904120977,
+      "mean_field_aoii": 8.794874651329764,
+      "mean_field_throughput": 0.2227482029757466,
+      "simulation_aoii": {
+        "mean": 8.84368,
+        "standard_deviation": 0.04735826667349067,
+        "ci95_low": 8.804087498248844,
+        "ci95_high": 8.883272501751158
+      },
+      "simulation_throughput": {
+        "mean": 0.22208333333333333,
+        "standard_deviation": 0.0013653594212537422,
+        "ci95_low": 0.22094186429162097,
+        "ci95_high": 0.2232248023750457
+      },
+      "aoii_relative_error": 0.005518669679391075,
+      "throughput_absolute_error": 0.0006648696424132738
+    },
+    {
+      "n": 100,
+      "a": 0.1,
+      "tau": 16,
+      "p": 0.2,
+      "replicas": 8,
+      "slots": 70000,
+      "burn": 10000,
+      "mean_field_root_count": 1,
+      "mean_field_q": 0.015286269052636747,
+      "mean_field_aoii": 4.202735701143274,
+      "mean_field_throughput": 0.3326525724554445,
+      "simulation_aoii": {
+        "mean": 4.2442675625,
+        "standard_deviation": 0.014246463250864667,
+        "ci95_low": 4.232357221163048,
+        "ci95_high": 4.256177903836952
+      },
+      "simulation_throughput": {
+        "mean": 0.32021875,
+        "standard_deviation": 0.0018374723299935938,
+        "ci95_low": 0.3186825846892097,
+        "ci95_high": 0.3217549153107903
+      },
+      "aoii_relative_error": 0.009785401307796593,
+      "throughput_absolute_error": 0.012433822455444499
+    }
+  ],
+  "pass": true
+}

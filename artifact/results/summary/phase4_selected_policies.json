@@ -1,0 +1,1246 @@
+{
+  "timing_convention": "PRE_COST_POST_RESET_V1",
+  "protocol_sha256": "cd8841dd27d67368a2c5ca59f4a8d1d3d7ab5f5ffcb8dee5d10013a38356394a",
+  "implementation_sha256": "af988d42befd00f8d208e420b7cef1dc56dc9af3850f1c642db160465873edd2",
+  "cases": {
+    "n50_a002": {
+      "case": {
+        "id": "n50_a002",
+        "n": 50,
+        "a01": 0.02,
+        "a10": 0.02
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 19,
+          "p": 0.12,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.05,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 96,
+          "p": 0.06,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.02,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 1.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.02,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "physical_probability_boundary",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 6.013116,
+        "persistent_reactive": 7.9350236800000005,
+        "aoi_threshold": 13.02681968,
+        "random_aloha": 15.4747776,
+        "transition_reactive": 19.246777279999996,
+        "random_reactive_hybrid": 15.465900959999999
+      }
+    },
+    "n100_a002": {
+      "case": {
+        "id": "n100_a002",
+        "n": 100,
+        "a01": 0.02,
+        "a10": 0.02
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 44,
+          "p": 0.11,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.02,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 160,
+          "p": 0.02,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.01,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.5,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.01,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "interior",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 11.062968000000001,
+        "persistent_reactive": 14.376012400000002,
+        "aoi_threshold": 18.416632240000002,
+        "random_aloha": 19.52075504,
+        "transition_reactive": 22.47700456,
+        "random_reactive_hybrid": 19.50646896
+      },
+      "rich_policies": {
+        "two_segment_aoii": {
+          "name": "two_segment_aoii",
+          "kind": "aoii_schedule",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [
+            22,
+            44
+          ],
+          "schedule_probabilities": [
+            0.0,
+            0.11
+          ],
+          "feedback_required": 1,
+          "parameter_count": 4
+        },
+        "multi_bin_aoii": {
+          "name": "multi_bin_aoii",
+          "kind": "aoii_schedule",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [
+            1,
+            22,
+            44,
+            88,
+            176
+          ],
+          "schedule_probabilities": [
+            0.0,
+            0.0,
+            0.11,
+            0.11,
+            1.0
+          ],
+          "feedback_required": 1,
+          "parameter_count": 10
+        },
+        "two_segment_tuning_objective_mean": 11.062968000000001,
+        "flat_schedule_contained": 1,
+        "multi_bin_coordinate_descent": {
+          "converged": 1,
+          "completed_sweeps": 2,
+          "history": [
+            {
+              "sweep": 1,
+              "coordinate": 0,
+              "selected_probability": 0.0,
+              "objective_mean": 11.062968000000001
+            },
+            {
+              "sweep": 1,
+              "coordinate": 1,
+              "selected_probability": 0.0,
+              "objective_mean": 11.062968000000001
+            },
+            {
+              "sweep": 1,
+              "coordinate": 2,
+              "selected_probability": 0.11,
+              "objective_mean": 11.062968000000001
+            },
+            {
+              "sweep": 1,
+              "coordinate": 3,
+              "selected_probability": 0.11,
+              "objective_mean": 11.062968000000001
+            },
+            {
+              "sweep": 1,
+              "coordinate": 4,
+              "selected_probability": 1.0,
+              "objective_mean": 11.05530928
+            },
+            {
+              "sweep": 2,
+              "coordinate": 0,
+              "selected_probability": 0.0,
+              "objective_mean": 11.05530928
+            },
+            {
+              "sweep": 2,
+              "coordinate": 1,
+              "selected_probability": 0.0,
+              "objective_mean": 11.05530928
+            },
+            {
+              "sweep": 2,
+              "coordinate": 2,
+              "selected_probability": 0.11,
+              "objective_mean": 11.05530928
+            },
+            {
+              "sweep": 2,
+              "coordinate": 3,
+              "selected_probability": 0.11,
+              "objective_mean": 11.05530928
+            },
+            {
+              "sweep": 2,
+              "coordinate": 4,
+              "selected_probability": 1.0,
+              "objective_mean": 11.05530928
+            }
+          ],
+          "edges": [
+            1,
+            22,
+            44,
+            88,
+            176
+          ]
+        }
+      }
+    },
+    "n200_a002": {
+      "case": {
+        "id": "n200_a002",
+        "n": 200,
+        "a01": 0.02,
+        "a10": 0.02
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 74,
+          "p": 0.1,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.01,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 214,
+          "p": 0.0085,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.005,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.2,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.005,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "interior",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 15.364217360000001,
+        "persistent_reactive": 19.02811248,
+        "aoi_threshold": 21.46542548,
+        "random_aloha": 21.897773039999997,
+        "transition_reactive": 23.708405,
+        "random_reactive_hybrid": 21.865855959999998
+      },
+      "rich_policies": {
+        "two_segment_aoii": {
+          "name": "two_segment_aoii",
+          "kind": "aoii_schedule",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [
+            37,
+            74
+          ],
+          "schedule_probabilities": [
+            0.0,
+            0.1
+          ],
+          "feedback_required": 1,
+          "parameter_count": 4
+        },
+        "multi_bin_aoii": {
+          "name": "multi_bin_aoii",
+          "kind": "aoii_schedule",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [
+            1,
+            37,
+            74,
+            148,
+            296
+          ],
+          "schedule_probabilities": [
+            0.0,
+            0.0,
+            0.1,
+            0.1,
+            0.02
+          ],
+          "feedback_required": 1,
+          "parameter_count": 10
+        },
+        "two_segment_tuning_objective_mean": 15.364217360000001,
+        "flat_schedule_contained": 1,
+        "multi_bin_coordinate_descent": {
+          "converged": 1,
+          "completed_sweeps": 2,
+          "history": [
+            {
+              "sweep": 1,
+              "coordinate": 0,
+              "selected_probability": 0.0,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 1,
+              "coordinate": 1,
+              "selected_probability": 0.0,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 1,
+              "coordinate": 2,
+              "selected_probability": 0.1,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 1,
+              "coordinate": 3,
+              "selected_probability": 0.1,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 1,
+              "coordinate": 4,
+              "selected_probability": 0.02,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 2,
+              "coordinate": 0,
+              "selected_probability": 0.0,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 2,
+              "coordinate": 1,
+              "selected_probability": 0.0,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 2,
+              "coordinate": 2,
+              "selected_probability": 0.1,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 2,
+              "coordinate": 3,
+              "selected_probability": 0.1,
+              "objective_mean": 15.364217360000001
+            },
+            {
+              "sweep": 2,
+              "coordinate": 4,
+              "selected_probability": 0.02,
+              "objective_mean": 15.364217360000001
+            }
+          ],
+          "edges": [
+            1,
+            37,
+            74,
+            148,
+            296
+          ]
+        }
+      }
+    },
+    "n500_a002": {
+      "case": {
+        "id": "n500_a002",
+        "n": 500,
+        "a01": 0.02,
+        "a10": 0.02
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 112,
+          "p": 0.085,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.005,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 769,
+          "p": 0.00425,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.0015,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.1,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.002,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "interior",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 19.730078032,
+        "persistent_reactive": 22.447759295999997,
+        "aoi_threshold": 23.626401328,
+        "random_aloha": 23.692164479999995,
+        "transition_reactive": 24.58505992,
+        "random_reactive_hybrid": 23.743132495999998
+      },
+      "rich_policies": {
+        "two_segment_aoii": {
+          "name": "two_segment_aoii",
+          "kind": "aoii_schedule",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [
+            112,
+            224
+          ],
+          "schedule_probabilities": [
+            0.085,
+            0.085
+          ],
+          "feedback_required": 1,
+          "parameter_count": 4
+        },
+        "multi_bin_aoii": {
+          "name": "multi_bin_aoii",
+          "kind": "aoii_schedule",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [
+            1,
+            56,
+            112,
+            224,
+            448
+          ],
+          "schedule_probabilities": [
+            0.0,
+            0.0,
+            0.085,
+            0.085,
+            1.0
+          ],
+          "feedback_required": 1,
+          "parameter_count": 10
+        },
+        "two_segment_tuning_objective_mean": 19.730078032,
+        "flat_schedule_contained": 1,
+        "multi_bin_coordinate_descent": {
+          "converged": 1,
+          "completed_sweeps": 2,
+          "history": [
+            {
+              "sweep": 1,
+              "coordinate": 0,
+              "selected_probability": 0.0,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 1,
+              "coordinate": 1,
+              "selected_probability": 0.0,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 1,
+              "coordinate": 2,
+              "selected_probability": 0.085,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 1,
+              "coordinate": 3,
+              "selected_probability": 0.085,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 1,
+              "coordinate": 4,
+              "selected_probability": 1.0,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 2,
+              "coordinate": 0,
+              "selected_probability": 0.0,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 2,
+              "coordinate": 1,
+              "selected_probability": 0.0,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 2,
+              "coordinate": 2,
+              "selected_probability": 0.085,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 2,
+              "coordinate": 3,
+              "selected_probability": 0.085,
+              "objective_mean": 19.730078032
+            },
+            {
+              "sweep": 2,
+              "coordinate": 4,
+              "selected_probability": 1.0,
+              "objective_mean": 19.730078032
+            }
+          ],
+          "edges": [
+            1,
+            56,
+            112,
+            224,
+            448
+          ]
+        }
+      }
+    },
+    "n1000_a002": {
+      "case": {
+        "id": "n1000_a002",
+        "n": 1000,
+        "a01": 0.02,
+        "a10": 0.02
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 138,
+          "p": 0.06,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.005,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 104,
+          "p": 0.0025,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.001,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.05,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.001,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "interior",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 21.775066528000004,
+        "persistent_reactive": 24.204593496,
+        "aoi_threshold": 24.616101296,
+        "random_aloha": 24.292637784,
+        "transition_reactive": 24.812146023999997,
+        "random_reactive_hybrid": 24.294546624
+      }
+    },
+    "n100_a001": {
+      "case": {
+        "id": "n100_a001",
+        "n": 100,
+        "a01": 0.01,
+        "a10": 0.01
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 44,
+          "p": 0.092,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.03,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 176,
+          "p": 0.0255,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.01,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 1.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.01,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "physical_probability_boundary",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 10.95632768,
+        "persistent_reactive": 14.989218560000001,
+        "aoi_threshold": 25.712998640000002,
+        "random_aloha": 31.02209424,
+        "transition_reactive": 38.716491999999995,
+        "random_reactive_hybrid": 30.93317872
+      }
+    },
+    "n100_a005": {
+      "case": {
+        "id": "n100_a005",
+        "n": 100,
+        "a01": 0.05,
+        "a10": 0.05
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 28,
+          "p": 0.126,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.02,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 160,
+          "p": 0.0255,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.0125,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.2,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.015,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "interior",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 6.89237,
+        "persistent_reactive": 8.096227200000001,
+        "aoi_threshold": 8.95460944,
+        "random_aloha": 9.04501016,
+        "transition_reactive": 9.65738208,
+        "random_reactive_hybrid": 9.02057392
+      }
+    },
+    "n100_a010": {
+      "case": {
+        "id": "n100_a010",
+        "n": 100,
+        "a01": 0.1,
+        "a10": 0.1
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 21,
+          "p": 0.27,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.02,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 96,
+          "p": 0.017,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.0125,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.1,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.015,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "interior",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 4.09719456,
+        "persistent_reactive": 4.54444176,
+        "aoi_threshold": 4.748992640000001,
+        "random_aloha": 4.7720872,
+        "transition_reactive": 4.87948536,
+        "random_reactive_hybrid": 4.75813344
+      }
+    },
+    "n100_a020": {
+      "case": {
+        "id": "n100_a020",
+        "n": 100,
+        "a01": 0.2,
+        "a10": 0.2
+      },
+      "policies": {
+        "flat_mta": {
+          "name": "flat_mta",
+          "kind": "mta",
+          "tau": 13,
+          "p": 0.4,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "persistent_reactive": {
+          "name": "persistent_reactive",
+          "kind": "mta",
+          "tau": 1,
+          "p": 0.02,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "aoi_threshold": {
+          "name": "aoi_threshold",
+          "kind": "aoi_threshold",
+          "tau": 148,
+          "p": 0.02,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 1,
+          "parameter_count": 2
+        },
+        "random_aloha": {
+          "name": "random_aloha",
+          "kind": "random",
+          "tau": 1,
+          "p": 0.01,
+          "p_change": 0.0,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "transition_reactive": {
+          "name": "transition_reactive",
+          "kind": "transition_reactive",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.02,
+          "p_idle": 0.0,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 1
+        },
+        "random_reactive_hybrid": {
+          "name": "random_reactive_hybrid",
+          "kind": "hybrid",
+          "tau": 1,
+          "p": 0.0,
+          "p_change": 0.0,
+          "p_idle": 0.015,
+          "schedule_edges": [],
+          "schedule_probabilities": [],
+          "feedback_required": 0,
+          "parameter_count": 2
+        }
+      },
+      "boundary_status": {
+        "flat_mta": "interior",
+        "persistent_reactive": "structural_tau_one",
+        "aoi_threshold": "interior",
+        "random_aloha": "interior",
+        "transition_reactive": "interior",
+        "random_reactive_hybrid": "physical_probability_boundary"
+      },
+      "tuning_objective_mean": {
+        "flat_mta": 2.2706471200000005,
+        "persistent_reactive": 2.3969953599999996,
+        "aoi_threshold": 2.44404544,
+        "random_aloha": 2.45107536,
+        "transition_reactive": 2.48228936,
+        "random_reactive_hybrid": 2.44386496
+      }
+    }
+  }
+}

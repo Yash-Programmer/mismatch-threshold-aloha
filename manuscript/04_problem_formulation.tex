@@ -1,0 +1,35 @@
+\begin{revision}
+\section{Problem formulation}\label{sec:problem}
+
+Every device uses the same threshold and access probability,
+\begin{equation}\label{eq:policyspace}
+\Pi=\{(\tau,p):\tau\in\{1,2,\ldots\},\ p\in(0,1]\}.
+\end{equation}
+For the weighted pre-access cost in \eqref{eq:cost}, the design problem is
+\begin{equation}\label{eq:p1}\tag{P1}
+\min_{(\tau,p)\in\Pi}\ \bar C(\tau,p)
+\quad\text{subject to \eqref{eq:access} and \eqref{eq:success}.}
+\end{equation}
+This is optimization within a two-parameter restriction. A full AoII-indexed map assigns a separate
+attempt probability to each age and strictly contains $\Pi$; we study $\Pi$ for tractability, not as
+the general optimum.
+
+Device $i$ uses only $\Delta_i^-(t)$ and fixed $(\tau,p)$, yet its success probability depends on the
+random active population. The exact objective is therefore the stationary reward of a coupled finite
+network.
+
+\linelabel{line:objectives-start}First-order mean field replaces interference by independent attempts with marginal probability $q$
+and may have one or three roots (\Cref{thm:bifurcation}); the finite-count method instead retains the
+stationary active-count distribution. Iterating one root or imposing $nq\le1$ is therefore unsafe.
+Unit offered load maximizes the independent ALOHA throughput formula, but AoII depends on branch
+stability and finite-population excursions, so \Cref{sec:algorithm} evaluates AoII directly.
+\linelabel{line:objectives-end}
+
+The heterogeneous extension evaluates a fixed class policy under D\&H or OL-MAP; it does not optimize
+an estimator-specific policy on evaluation trajectories.
+
+Confirmatory experiments use finite candidate grids, disjoint tuning/evaluation seeds, and separate
+weighted-AoII and event-miss objectives. The simulation-selected MTA is a finite-grid reference, not a
+population optimum. ACK sensitivity holds the perfect-feedback-selected $(\tau,p)$ fixed to isolate
+stale-belief cost.
+\end{revision}

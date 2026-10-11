@@ -1,0 +1,47 @@
+{
+  "timing_convention": "PRE_COST_POST_RESET_V1",
+  "protocol_frozen": "2026-08-19",
+  "main_cases": [
+    {"id": "n50_a002", "n": 50, "a01": 0.02, "a10": 0.02},
+    {"id": "n100_a002", "n": 100, "a01": 0.02, "a10": 0.02},
+    {"id": "n200_a002", "n": 200, "a01": 0.02, "a10": 0.02},
+    {"id": "n500_a002", "n": 500, "a01": 0.02, "a10": 0.02},
+    {"id": "n1000_a002", "n": 1000, "a01": 0.02, "a10": 0.02},
+    {"id": "n100_a001", "n": 100, "a01": 0.01, "a10": 0.01},
+    {"id": "n100_a005", "n": 100, "a01": 0.05, "a10": 0.05},
+    {"id": "n100_a010", "n": 100, "a01": 0.10, "a10": 0.10},
+    {"id": "n100_a020", "n": 100, "a01": 0.20, "a10": 0.20}
+  ],
+  "rich_policy_case_ids": ["n100_a002", "n200_a002", "n500_a002"],
+  "tuning": {"replicas": 5, "slots": 30000, "burn": 5000, "seed_base": 410000},
+  "main_evaluation": {"replicas": 20, "slots": 100000, "burn": 15000, "seed_base": 610000},
+  "ack_evaluation": {"replicas": 20, "slots": 90000, "burn": 15000, "seed_base": 810000},
+  "event_tuning": {"replicas": 5, "slots": 50000, "burn": 8000, "seed_base": 1010000},
+  "event_evaluation": {"replicas": 30, "slots": 120000, "burn": 20000, "seed_base": 1210000},
+  "tau_grid": [1, 2, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512],
+  "p_grid": [0.0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12, 0.18, 0.27, 0.4, 0.6, 0.8, 1.0],
+  "change_probability_grid": [0.0, 0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.7, 1.0],
+  "random_load_multipliers": [0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 5.0],
+  "idle_load_multipliers": [0.0, 0.25, 0.5, 1.0, 1.5, 2.0],
+  "schedule_probability_grid": [0.0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.4, 0.7, 1.0],
+  "ack_erasure_grid": [0.0, 0.01, 0.05, 0.1, 0.2],
+  "ack_delay_grid": [0, 1, 2, 5],
+  "ack_recovery_erasure_grid": [0.05, 0.1, 0.2],
+  "ack_recovery_delay_grid": [2, 5],
+  "resync_period": 50,
+  "energy": {
+    "primary_rx_tx_ratio": 0.1,
+    "rx_tx_ratios": [0.0, 0.1, 0.25],
+    "idle_tx_ratios": [0.0, 0.001]
+  },
+  "event_case": {
+    "id": "n100_asym_002_010",
+    "n": 100,
+    "a01": 0.02,
+    "a10": 0.10,
+    "weight_zero": 1.0,
+    "weight_one": 5.0,
+    "tau_grid": [1, 2, 4, 6, 8, 12, 16, 24, 32, 48, 64],
+    "p_grid": [0.0, 0.005, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12, 0.18, 0.27, 0.4, 0.6, 1.0]
+  }
+}

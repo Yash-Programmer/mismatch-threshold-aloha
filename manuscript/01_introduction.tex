@@ -1,0 +1,66 @@
+\begin{revision}
+\section{Introduction}\label{sec:intro}
+
+A gateway monitoring many Markov sources over random access needs an accurate state, not merely a
+fresh timestamp. Age of information (AoI) measures time since the freshest delivered sample
+\cite{kaul2012,yates2021survey}; age of incorrect information (AoII) measures how long the receiver
+has been wrong \cite{maatouk2020age}. For a self-correcting source, incorrectness ends through either
+delivery or reversion to the value already held at the gateway. Reversion makes the contender
+population endogenous and separates semantic monitoring from timestamp freshness.
+
+\linelabel{line:intro-position-start}Threshold thinning and state-dependent access are established.
+AoI-threshold ALOHA already uses silent and active bands to control offered load
+\cite{yavascan2021analysis,ahmetoglu2022mista,yang2023analysis}; error-triggered access, reactive
+Markov monitoring, general AoII-indexed schedules, goal-oriented access, and AoII-threshold IRSA also
+precede this paper
+\cite{chen2021real,cocco2023remote,munari2024monitoring,nayak2023decentralized,chiariotti2026goal,mubarak2026threshold}.
+An AoII threshold followed by a fixed attempt probability is therefore not a new policy class, but a
+two-parameter restriction of a general state-indexed schedule.\linelabel{line:intro-position-end}
+
+The restriction is nevertheless useful for performance evaluation: it is decentralized once a
+device knows whether its last update succeeded, has only two parameters, and exposes
+self-correction-dependent formulas. Its conventional independence closure, however, can fail in the
+small and moderate populations where accurate tuning matters most. We therefore ask whether the rule
+admits complete stability analysis and a finite-population correction accurate in that regime.
+
+We call the rule Mismatch-Threshold ALOHA (MTA). A device stays silent until its pre-access mismatch
+age reaches $\tau$, then attempts with probability $p$. \Cref{fig:teaser} contrasts AoI and AoII;
+\Cref{fig:timing} fixes the slot order used by every proof and simulation.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\linewidth]{fig1_teaser.png}
+\caption{Age of information and age of incorrect information for one device. AoII resets through
+delivery or source self-correction.}
+\label{fig:teaser}
+\end{figure}
+
+\linelabel{line:contributions-start}Our contributions are:
+\begin{itemize}
+  \item A timing-consistent tagged-device chain yields exact stationary rewards, while a regeneration
+  argument proves finite-network ergodicity and integrability. We parameterize every first-order
+  equilibrium, derive the self-correction-dependent folds, and show that two stable roots can coexist
+  around an unstable separator
+  (\Cref{thm:ergodicity,thm:bifurcation}).
+  \item An exact exchangeable occupancy reference recovers the unbounded AoII moment without an age
+  cutoff. A scalable active-count closure retains collective congestion that a labelled-pair closure
+  misses; it reduces median first-order error by $95.6\%$ and keeps the maximum error at $1.82\%$ on
+  the $n=50$--$200$ settings where first-order mean field is least accurate
+  (\Cref{fig:finite-n,fig:bifurcation}).
+  \item A finite estimator-aware class chain and vector fixed point cover persistent symmetric and
+  asymmetric mixtures under decode-and-hold (D\&H) and open-loop MAP (OL-MAP). Median and maximum
+  class-wise errors are $0.10\%$ and $1.29\%$, with an explicit Jacobian stability test
+  (\Cref{fig:heterogeneity,fig:estimators}).
+  \item Independent tuning and fresh paired evaluation close the analysis--gain gap. Active-count
+  selection stays within $1.83\%$ of the simulation-selected finite-grid reference where first order
+  misses by $297\%$. MTA's gain over persistent reactive access narrows from $22.6\%$--$23.8\%$ at
+  $n=50$--$100$ to $10.2\%$ at $n=1000$; replicated ACK, energy, and event experiments quantify the
+  practical limits (\Cref{fig:policy-selector,fig:ack-energy,fig:event-tradeoff}).
+\end{itemize}
+\linelabel{line:contributions-end}
+
+The novelty is thus stability, finite-population, and heterogeneous-estimator analysis of a
+simple restriction, not ownership of semantic-aware random access. \Cref{sec:related} makes that
+position precise; \Cref{sec:model,sec:problem} define the model and objective; \Cref{sec:analysis}
+develops the analysis; and \Cref{sec:algorithm,sec:results} give the evaluator and evidence.
+\end{revision}

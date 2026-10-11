@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "timing_convention": "PRE_COST_POST_RESET_V1",
+  "generated_utc": "2026-08-18T15:49:47.480858+00:00",
+  "config": {
+    "n": 1,
+    "a01": 0.1,
+    "a10": 0.1,
+    "tau": 4,
+    "p": 0.3,
+    "slots": 50000,
+    "burn": 3000,
+    "seed": 20260818
+  },
+  "analytical": {
+    "u0": 0.6678112411279494,
+    "u1": 0.07097640514099368,
+    "beta": 0.63,
+    "tail_factor": 1.9702702702702706,
+    "active_probability": 0.13984270093995785,
+    "mean_pre_aoii": 1.168687947490939,
+    "throughput": 0.04195281028198735
+  },
+  "simulation": {
+    "mean_pre_aoii": 1.1547234042553192,
+    "mean_post_aoii": 0.9134468085106383,
+    "throughput": 0.04263829787234043,
+    "attempts_per_slot": 0.04263829787234043,
+    "attempts_per_success": 1.0,
+    "completed_critical_events": 2387,
+    "missed_critical_events": 1386,
+    "missed_detection_probability": 0.5806451612903226,
+    "right_censored_critical_events": 1
+  },
+  "absolute_error": {
+    "mean_pre_aoii": 0.013964543235619908,
+    "throughput": 0.0006854875903530774
+  },
+  "acceptance_threshold": {
+    "mean_pre_aoii": 0.12,
+    "throughput": 0.01
+  },
+  "code_sha256": {
+    "__init__.py": "4f1c0861c8abbb6f0af11291e39a6c2a0bca5005355ee92a12a96d3073236d84",
+    "analytics.py": "27328e07ff6ccb3dbd93f00c12ca1ac957cf20c6d21ce20c6df1436bc75273d3",
+    "simulator.py": "303987836f52503779c3c0f43300237e8b32418646b3d4896e661b371b5ccce9",
+    "slot.py": "4701c2548126713a750c5eda99d5e92d9d09e4cbf4c36d6261a3eac055d25a20"
+  },
+  "pass": true
+}

@@ -1,0 +1,185 @@
+\begin{revision}
+\section{System model}\label{sec:model}
+
+\subsection{Network, sources, and channel}
+A gateway monitors $n$ devices over slotted time. Device $i$ observes an independent binary Markov
+source $X_i(t)$ with
+\begin{align}
+\Pr\!\left(X_i(t)=1 \mid X_i(t-1)=0\right)&=a_{01},\nonumber\\
+\Pr\!\left(X_i(t)=0 \mid X_i(t-1)=1\right)&=a_{10}.
+\label{eq:source}
+\end{align}
+The homogeneous base model uses common transitions; scalar and finite-population results further set
+$a_{01}=a_{10}=a$. The class extension permits persistent symmetric/asymmetric sources with
+class-specific $(a_{01,c},a_{10,c},\tau_c,p_c)$.
+
+The $n$ devices share a single collision channel to the gateway. Let $A_i(t)\in\{0,1\}$ indicate that
+device $i$ transmits in slot $t$. A transmission is received only if it is the unique transmission in
+its slot, so the success indicator is
+\begin{equation}\label{eq:success}
+G_i(t)=A_i(t)\,\mathbf{1}\!\left\{\textstyle\sum_{j\neq i}A_j(t)=0\right\},
+\end{equation}
+and at most one device succeeds per slot. Capture, fading, and multi-packet reception are outside this
+collision abstraction.
+
+\subsection{Gateway estimate and the age of incorrect information}
+The state carried into slot $t$ consists of the source value $X_i(t-1)$, the gateway's
+sample-and-hold estimate $\hat X_i(t-1)$, and the post-access mismatch age
+$\Delta_i^+(t-1)$. The source first transitions to $X_i(t)$. Before any access decision, device $i$
+computes the pre-access age
+\begin{equation}\label{eq:aoii}
+\Delta_i^-(t)=
+\begin{cases}
+0, & X_i(t)=\hat X_i(t-1),\\
+\Delta_i^+(t-1)+1, & X_i(t)\neq\hat X_i(t-1).
+\end{cases}
+\end{equation}
+This is the age observed by the access rule and the age charged as the slot cost. After access and
+collision resolution, a unique successful transmission updates the gateway estimate according to
+\begin{equation}\label{eq:estimate}
+\hat X_i(t)=
+\begin{cases}
+X_i(t), & G_i(t)=1,\\
+\hat X_i(t-1), & G_i(t)=0.
+\end{cases}
+\end{equation}
+The post-access age carried to the next slot is
+\begin{equation}\label{eq:post-aoii}
+\Delta_i^+(t)=
+\begin{cases}
+0, & X_i(t)=\hat X_i(t),\\
+\Delta_i^-(t), & X_i(t)\neq\hat X_i(t).
+\end{cases}
+\end{equation}
+A mismatch therefore ends either through a unique delivery or when the binary source returns to the
+value already held by the gateway. The latter is a self-correction and uses no channel resource.
+
+\linelabel{line:timing-start}Under this pre/post distinction, success in slot $t$ sets
+$\Delta_i^+(t)=0$, so a next-slot source change gives $\Delta_i^-(t+1)=1$. Analysis below abbreviates
+$\Delta_i^-(t)$ as $\Delta_i(t)$.\linelabel{line:timing-end}
+
+\input{fig_timing}
+
+\subsection{Estimator information sets}
+Equations \eqref{eq:estimate}--\eqref{eq:post-aoii} define the D\&H estimator used by the scalar and
+finite-population theory: the gateway holds the last decoded state. D\&H is not assumed optimal. The
+class extension also evaluates open-loop maximum a posteriori (OL-MAP) estimation. Let $Z_i$ be the last delivered state and $L_i(t)$ the elapsed
+source transitions. With
+\begin{equation}\label{eq:map-parameters}
+ \pi_{1,i}=\frac{a_{01,i}}{a_{01,i}+a_{10,i}},\qquad
+ \lambda_i=1-a_{01,i}-a_{10,i},
+\end{equation}
+the open-loop posterior is
+\begin{align}
+ \Pr(X_i(t)=1\mid Z_i=0,L_i=d)
+ &=\pi_{1,i}(1-\lambda_i^d),\nonumber\\
+ \Pr(X_i(t)=1\mid Z_i=1,L_i=d)
+ &=\pi_{1,i}+(1-\pi_{1,i})\lambda_i^d.\label{eq:olmap}
+\end{align}
+OL-MAP selects the more likely state before access and retains $Z_i$ on a tie. A success resets
+$(Z_i,L_i)$ to $(X_i(t),0)$; otherwise the memory persists and the clock advances. Perfect own-success
+acknowledgements (ACKs) synchronize device and gateway memory. Idle/collision outcomes are excluded from inference.
+
+\subsection{The Mismatch-Threshold ALOHA protocol}
+Device $i$ is \emph{active} when its pre-access AoII reaches $\tau\in\{1,2,\ldots\}$; an active device
+attempts independently with probability $p\in(0,1]$:
+\begin{equation}\label{eq:access}
+\Pr\!\left(A_i(t)=1 \mid \Delta_i^-(t)\right)=
+\begin{cases}
+p, & \Delta_i^-(t)\ge \tau,\\
+0, & \Delta_i^-(t)<\tau.
+\end{cases}
+\end{equation}
+Thus $\tau$ is both a correctness trigger and a contention control; $\tau=1$ is persistent reactive
+access, which retries whenever the estimate is wrong.
+
+The feedback-light Mismatch-Threshold ALOHA variant (MTA-FL) uses a success acknowledgement (ACK) so device $i$ can maintain a belief $B_i(t)$ about the gateway estimate. In
+the perfect baseline, $B_i(t)=\hat X_i(t)$ and the device knows $\Delta_i^-(t)$, as in
+age-threshold slotted ALOHA \cite{ahmetoglu2022mista}. The tested feedback-free variant (MTA-FF)
+instead substitutes the locally observable time since the last source transition,
+\begin{equation}\label{eq:ff}
+\tilde\tau_i(t)=t-\max\{t'\le t : X_i(t')\neq X_i(t'-1)\},
+\end{equation}
+for $\Delta_i^-(t)$. This is one feedback-free trigger, not the general feedback-free policy class.
+
+\subsection{Imperfect feedback used in the confirmatory experiment}
+\linelabel{line:ack-model-start}Theory retains perfect immediate own-success ACKs. In the robustness experiment, a unique uplink
+updates $\hat X_i$ immediately, but its ACK is erased with probability $\epsilon_{\rm ack}$ or arrives
+after $d_{\rm ack}$ slots. Delayed ACKs are processed before that slot's source transition; sequence
+numbers prevent stale overwrites. Access uses the mismatch reconstructed from $B_i$, whereas cost uses
+the actual $\hat X_i$. An optional perfect beacon every $b$ slots resynchronizes all beliefs, with its
+receive energy counted.\linelabel{line:ack-model-end}
+
+\begin{algorithm}[t]
+\caption{Perfect-ACK MTA-FL at device $i$, slot $t$.}\label{alg:mtafl}
+\begin{algorithmic}[1]
+\STATE observe $X_i(t)$
+\IF{$B_i(t-1) = X_i(t)$} \STATE $\Delta_i^-(t) \gets 0$
+\ELSE \STATE $\Delta_i^-(t) \gets \Delta_i^+(t-1)+1$ \ENDIF
+\IF{$\Delta_i^-(t) \ge \tau$ \textbf{ and } $\mathrm{rand}() < p$}
+\STATE transmit $\left(i, X_i(t)\right)$
+\ENDIF
+\IF{own-success acknowledgement received} \STATE $B_i(t) \gets X_i(t)$
+\ELSE \STATE $B_i(t) \gets B_i(t-1)$ \ENDIF
+\STATE $\Delta_i^+(t) \gets \Delta_i^-(t)\,\mathbf{1}\!\{B_i(t)\neq X_i(t)\}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Performance metrics and objective}
+Let $w(0)=w_0$ and $w(1)=w_1\ge w_0$ when state $1$ is critical. The time-average weighted AoII is
+\begin{equation}\label{eq:cost}
+\bar C=\limsup_{T\to\infty}\frac{1}{nT}\sum_{i=1}^{n}\sum_{t=1}^{T} w\!\left(X_i(t)\right)\Delta_i^-(t),
+\end{equation}
+which becomes ordinary AoII when $w_0=w_1=1$. The trigger is correctness-based but importance-blind;
+state importance enters only through $w$. We reserve $\bar C$ for this weighted network objective and
+$\bar\Delta$ for the unweighted per-device AoII used in the symmetric analysis.
+
+The throughput is the long-run number of successful updates per slot,
+\begin{equation}\label{eq:throughput}
+S=\limsup_{T\to\infty}\frac{1}{T}\sum_{t=1}^{T}\sum_{i=1}^{n} G_i(t)\le 1,
+\end{equation}
+and is at most one under the collision model.
+
+\linelabel{line:metrics-start}Let $A$, $U$, and $C_s$ count uplink attempts, unique decodes, and decodes that correct a pre-access
+gateway mismatch. Let $V$ count attempts made while $X_i(t)=\hat X_i(t-1)$. Then $C_s\le U\le A$,
+$V/A$ is the semantically void-attempt fraction, and $A/C_s$ is attempts per semantic correction. A
+void attempt is not physically useless: if decoded, it can reset AoI and alter later contention. With
+transmit energy normalized to one, ACK-listen count $L_{\rm ack}$, beacon-listen count $L_b$, and
+receive/transmit ratio $e_{\rm rx}$, define
+\begin{equation}\label{eq:energy}
+ E_{\rm norm}=A+e_{\rm rx}(L_{\rm ack}+L_b),\qquad e_{\rm rx}=0.1,
+\end{equation}
+reported per device-slot and per correction. Sensitivity uses
+$e_{\rm rx}\in\{0,0.1,0.25\}$ and an optional idle cost.
+
+A critical event is a maximal interval with $X_i(t)=1$. Denominators include only intervals starting
+after burn-in and ending before the horizon. Detection occurs if the post-access gateway estimate is
+one in any event slot, including when it is already one at onset. The unconditional miss probability is
+\begin{equation}\label{eq:mep}
+ \eta=\Pr(\text{no detected slot in a completed critical event}),
+\end{equation}
+$\eta_0$ conditions on $\hat X_i=0$ at onset and
+$\rho_1=\Pr(\hat X_i=1\text{ at onset})$. Thus $\eta=(1-\rho_1)\eta_0$. We also measure delay,
+detected-duration fraction, false-alarm time, precision, and recall.\linelabel{line:metrics-end}
+
+The design chooses $(\tau,p)$ to minimize \eqref{eq:cost} without centralized access control. Local
+triggers and the shared collision load are coupled, so cost, throughput, and event reliability depend
+on a fixed point between tagged-device dynamics and the active population.
+
+\subsection*{Assumptions}
+The analysis uses:
+\begin{itemize}
+  \item[(A1)] The sources $\{X_i(t)\}$ are mutually independent across devices.
+  \item[(A2)] The scalar and finite-count theory uses the symmetric two-state chain with
+  $a_{01}=a_{10}=a$. The class-vector extension permits class-specific persistent binary chains with
+  $a_{01,c}+a_{10,c}<1$.
+  \item[(A3)] Time is slotted, every device observes its source each slot (generate-at-will), and the
+  channel is the collision model of \Cref{eq:success}.
+  \item[(A4)] The analytical MTA-FL model receives an immediate own-success acknowledgement and
+  computes $\Delta_i^-(t)$ exactly; MTA-FF uses no acknowledgement and triggers on \Cref{eq:ff}.
+  The confirmatory robustness experiment, but not the closed-form theory, relaxes the former through
+  $(\epsilon_{\rm ack},d_{\rm ack},b)$.
+  \item[(A5)] The scalar/finite-count results use D\&H. The heterogeneous results compare D\&H with
+  OL-MAP under \eqref{eq:olmap}; neither is claimed optimal under channel-outcome-aware inference.
+\end{itemize}
+\end{revision}

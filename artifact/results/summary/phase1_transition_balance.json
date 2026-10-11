@@ -1,0 +1,43 @@
+{
+  "phase": 1,
+  "representation": "last state aggregates [max_age,infinity) exactly",
+  "rows": [
+    {
+      "a": 0.02,
+      "tau": 50,
+      "success_probability": 0.071,
+      "max_age": 100,
+      "balance_residual_l1": 2.54089555385556e-16,
+      "normalization_residual": 0.0,
+      "mean_pre_aoii": 10.673220692038281,
+      "analytical_mean_pre_aoii": 10.673220692038175,
+      "mean_absolute_error": 1.0658141036401503e-13,
+      "raw_probability_beyond_aggregate_boundary": 0.00040586635614873166
+    },
+    {
+      "a": 0.1,
+      "tau": 4,
+      "success_probability": 0.3,
+      "max_age": 30,
+      "balance_residual_l1": 2.2434578168448443e-16,
+      "normalization_residual": 2.220446049250313e-16,
+      "mean_pre_aoii": 1.168687947490937,
+      "analytical_mean_pre_aoii": 1.168687947490939,
+      "mean_absolute_error": 1.9984014443252818e-15,
+      "raw_probability_beyond_aggregate_boundary": 5.343608581605494e-07
+    },
+    {
+      "a": 0.2,
+      "tau": 1,
+      "success_probability": 1.0,
+      "max_age": 12,
+      "balance_residual_l1": 1.3877787807814457e-16,
+      "normalization_residual": 0.0,
+      "mean_pre_aoii": 0.2,
+      "analytical_mean_pre_aoii": 0.2,
+      "mean_absolute_error": 0.0,
+      "raw_probability_beyond_aggregate_boundary": 0.0
+    }
+  ],
+  "pass": true
+}

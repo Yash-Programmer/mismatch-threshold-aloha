@@ -1,0 +1,30 @@
+\begin{revision}
+\section{Conclusion}\label{sec:conclusion}
+
+Mismatch-Threshold ALOHA is a tractable two-parameter restriction of known state-indexed random
+access. Under the pre-cost/post-reset convention, its tagged chain has exact stationary
+rewards and the finite network is ergodic. Its first-order closure is not generally unique: the exact
+fold condition permits two stable equilibria separated by an unstable one. The finite network instead
+has one stationary law that becomes bimodal near these folds.
+
+\linelabel{line:conclusion-start}A deterministic-mean closure misses collective congestion, whereas the active-count correction
+reduces median first-order error by $95.6\%$ and limits headline error to $1.82\%$. Its selected policy
+stays within a $1.83\%$ absolute observed gap of a simulation-selected finite-grid reference over the
+tested rate slice. The estimator-aware vector extension remains within $1.29\%$ for tested
+symmetric/asymmetric mixtures and exposes an important trade-off: OL-MAP lowers total error and AoII
+but can increase critical-state misses.
+
+The practical evidence is deliberately bounded. MTA's gain over persistent reactive access narrows
+from $22.6\%$--$23.8\%$ at $n=50$--$100$ to $10.2\%$ at $n=1000$; limited richer age-only searches
+show no resolved gain but do not establish general-policy optimality. ACK erasure $.2$ with five-slot
+delay raises fixed-policy AoII by $30.1\%$, while ideal periodic resynchronization only partly repairs
+it. Cost-selected MTA misses $84.2\%$ of completed critical events, and detection tuning still misses
+$74.3\%$ while increasing weighted AoII. MTA is therefore useful as an analyzable random-access
+restriction, not as a reliable alarm protocol or a universally superior access class.
+
+Open directions include outcome-aware estimation, nonideal recovery, uplink erasures/capture,
+multi-packet reception, broader source alphabets, and optimization beyond finite age-only grids. The
+main contribution is a stability and finite-population toolkit, plus an explicit map of the
+operating, estimator, feedback, energy, and event regimes in which its conclusions hold.
+\linelabel{line:conclusion-end}
+\end{revision}

@@ -1,0 +1,75 @@
+{
+  "phase": 4,
+  "timing_convention": "PRE_COST_POST_RESET_V1",
+  "protocol_sha256": "cd8841dd27d67368a2c5ca59f4a8d1d3d7ab5f5ffcb8dee5d10013a38356394a",
+  "implementation_sha256": "af988d42befd00f8d208e420b7cef1dc56dc9af3850f1c642db160465873edd2",
+  "gate": {
+    "component_gates_pass": 1,
+    "component_hashes_match": 1,
+    "raw_hashes_match": 1,
+    "tuning_evaluation_seeds_disjoint": 1,
+    "count_identities_hold": 1,
+    "maximum_reconstructed_summary_error": 0.0,
+    "checked_summary_statistics": 9936,
+    "evaluation_raw_rows": 3020,
+    "unit_test_count_expected": 53,
+    "passed": 1
+  },
+  "headline": {
+    "mta_reduction_vs_persistent_reactive_percent_by_n": {
+      "n50_a002": 22.63260401002423,
+      "n100_a002": 23.77134758869713,
+      "n200_a002": 18.629646953510807,
+      "n500_a002": 12.287925989116236,
+      "n1000_a002": 10.165685451706779
+    },
+    "active_count_selector_max_absolute_regret_percent": 1.8231084148693721,
+    "first_order_selector_max_regret_percent": 296.92511273572774,
+    "ack_loss_020_delay_5_aoii_increase_percent": 30.067870782278412,
+    "event_cost_opt_unconditional_miss_percent": 84.20159803223561,
+    "event_cost_opt_conditional_miss_percent": 89.68732071113944,
+    "event_miss_opt_unconditional_miss_percent": 74.32815906373914
+  },
+  "component_gates": {
+    "policy": {
+      "source_pairing_max_absolute_difference": 0.0,
+      "flat_embedding_max_absolute_difference": 0.0,
+      "tuning_evaluation_seeds_disjoint": 1,
+      "unresolved_boundary_selections": [],
+      "all_main_evaluations_have_20_rows": 1,
+      "all_rich_sets_contain_flat_schedule": 1,
+      "passed": 1
+    },
+    "ack": {
+      "configuration_count": 52,
+      "replicas_per_configuration": 20,
+      "source_pairing_max_absolute_difference": 0.0,
+      "perfect_ack_max_belief_disagreement": 0.0,
+      "perfect_ack_flat_mta_max_void_attempts": 0,
+      "count_identities_hold": 1,
+      "all_configurations_have_20_rows": 1,
+      "passed": 1
+    },
+    "event": {
+      "selected_evaluation_points": 14,
+      "replicas_per_point": 30,
+      "minimum_completed_events_per_trajectory": 166211,
+      "source_pairing_max_absolute_difference": 0.0,
+      "event_partitions_hold": 1,
+      "transmission_count_identities_hold": 1,
+      "tuning_evaluation_seeds_disjoint": 1,
+      "unresolved_boundary_selections": [],
+      "all_points_have_30_rows": 1,
+      "all_event_probabilities_finite": 1,
+      "passed": 1
+    },
+    "selector": {
+      "case_count": 5,
+      "source_pairing_max_absolute_difference": 0.0,
+      "max_active_count_residual": 8.162914788556463e-14,
+      "unresolved_boundary_selections": [],
+      "all_evaluations_have_20_rows": 1,
+      "passed": 1
+    }
+  }
+}

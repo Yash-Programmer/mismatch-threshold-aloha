@@ -1,0 +1,53 @@
+\begin{revision}
+\section{Root-aware parameter evaluation}\label{sec:algorithm}
+
+A single-start iteration can hide two roots, while rejecting $nq>1$ would confuse throughput and
+AoII objectives. The evaluator therefore enumerates all first-order roots and, where needed, solves
+the active-count stationary law.
+
+For fixed $(\tau,p)$, $F_q$ has at most two zeros. Bracketing its monotone intervals and testing the
+critical points captures sign-changing and tangential roots without a $q$ grid; \eqref{eq:fold}
+independently checks continuation in $p$.
+
+\linelabel{line:algorithm-start}
+\begin{algorithm}[t]
+\caption{Root-aware evaluation and finite-population correction.}\label{alg:design}
+\begin{algorithmic}[1]
+\REQUIRE $n,a$, candidate sets $\mathcal T,\mathcal P$, residual tolerance $\epsilon$
+\ENSURE an evaluated list of candidate operating points
+\STATE $\mathcal L\gets\varnothing$
+\FORALL{$\tau\in\mathcal T$}
+  \STATE compute $r=(1-a)^{\tau-1}$, $B=2(1-a)-r$, and the folds from \eqref{eq:fold}
+  \FORALL{$p\in\mathcal P$}
+    \STATE form $F(q;p)$ in \eqref{eq:Fresidual} and its at most two critical points
+    \STATE bracket every monotone interval; retain sign-changing and tangential roots
+    \FORALL{retained roots $q_j$}
+      \STATE compute residual, slope \eqref{eq:slope}, stability, and cost \eqref{eq:avgaoii}
+      \STATE append $(\tau,p,q_j,\bar\Delta_j,S_j,\text{stability})$ to $\mathcal L$
+    \ENDFOR
+    \IF{finite-population evaluation is requested}
+      \STATE solve the $(n+1)$-state active-count chain and entry equation \eqref{eq:entryclosure}
+      \STATE recover its AoII by the affine moment system and append the finite-count value
+    \ENDIF
+  \ENDFOR
+\ENDFOR
+\STATE reject any entry with residual above $\epsilon$; minimize the chosen AoII prediction directly
+\RETURN $\mathcal L$
+\end{algorithmic}
+\end{algorithm}
+\linelabel{line:algorithm-end}
+
+All-root evaluation costs $O(\log(1/\epsilon))$ per candidate. The $(n+1)$-state active-count solver
+uses $O(n^2)$ storage; the exact $\binom{n+\tau}{\tau}$-state occupancy chain is only a small-system
+reference.
+
+The scalar output lists both stable branches and their unstable separator; the finite-count solver
+returns one stationary mixture. \Cref{sec:confirmatory} tunes analytical and simulation-selected
+candidates without evaluation-seed access. Their paired gap may be slightly negative because the
+finite-grid reference is itself selected with noisy tuning trajectories; it is not a global-optimality
+certificate.
+
+For fixed heterogeneous policies, each iteration solves every local class chain, damps the vector
+update, checks the residual, and reports the Jacobian spectral radius with class rewards. Validation
+uses locally attracting points and makes no global-uniqueness claim.
+\end{revision}

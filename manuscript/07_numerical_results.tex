@@ -1,0 +1,327 @@
+\begin{revision}
+\section{Correctness and finite-population validation}\label{sec:results}
+
+We validate the timing-consistent kernel, finite-population and bifurcation analyses, heterogeneous
+estimators, and fresh-seed policy, feedback, and event comparisons.
+
+\subsection{Protocol and reproducibility}
+
+Deterministic tests cover timing, collision, success/reset, self-correction, threshold, and burn/event
+boundaries. An exact tail-aggregated transition matrix has balance residual below
+$3\times10^{-16}$ and differs from \eqref{eq:avgaoii} by at most $1.1\times10^{-13}$. One-device AoII
+and throughput errors are $0.01396$ and $6.86\times10^{-4}$; three eight-replicate multi-device pilots
+have first-order errors below $0.98\%$.
+
+Each \Cref{tab:finite-n} row uses 12 independent $140{,}000$-slot trajectories, $20{,}000$ burn-in,
+and trajectory-level 95\% Student-$t$ intervals at the stated $(\tau,p)$ settings.
+
+\subsection{Why pair correction is insufficient}
+
+\begin{table}[tbp]
+\centering
+\caption{Simulation and analytical error at $a=0.02$. Errors are absolute relative errors
+against the simulated mean. The active-count correction is the only approximation that retains
+collective collision-load fluctuations.}
+\label{tab:finite-n}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrrrrrr}
+\hline
+$n$ & $\tau$ & $p$ & simulation (95\% CI) & first-order & error & pair error & count error\\
+\hline
+25  & 2  & .30 & 6.024 [5.867, 6.181]   & 1.027  & 82.95\% & 82.26\% & 1.48\%\\
+50  & 20 & .20 & 8.105 [8.014, 8.197]   & 5.152  & 36.44\% & 36.12\% & 1.82\%\\
+100 & 50 & .20 & 12.609 [12.490, 12.728]& 10.227 & 18.89\% & 18.84\% & 0.82\%\\
+200 & 80 & .20 & 17.417 [17.277, 17.557]& 14.901 & 14.44\% & --      & 0.41\%\\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\linelabel{line:finite-n-results-start}\Cref{tab:finite-n,fig:finite-n} show why first order fails. At the headline
+$n=100$, $a=.02$, $\tau=50$, $p=.20$ configuration, the pair closure predicts an active-indicator
+Pearson correlation of $0.0058$ (covariance $0.00023$ under its own active fraction), but this is not
+the correlation measured in the finite-network simulation. From the 12 replicated trajectories, the
+observed active fraction is $\rho=0.06998$, the active-count Fano factor is $4.2807$, the pair
+correlation is $c=0.03639$, and the covariance is $0.002369$. These are moment estimates from the
+pooled post-burn active-count histogram: $\rho=\mathbb E[M]/n$, the Fano factor is
+$\operatorname{Var}(M)/\mathbb E[M]$, and exchangeability gives
+$c=\{\operatorname{Var}(M)/[n\rho(1-\rho)]-1\}/(n-1)$ and covariance
+$c\rho(1-\rho)$. Thus the pair moments are inferred from count moments, not measured from a
+separate labelled-pair trace. They obey the exact identity
+$\operatorname{Var}(M)/\mathbb E[M]=(1-\rho)[1+(n-1)c]$ (up to rounding).
+The pair value $0.0058$ is therefore a closure output, not an empirical claim; its small value explains
+why the labelled-pair approximation barely moves the AoII prediction, whereas the observed
+overdispersed active count motivates the active-count correction. The active-count closure predicts
+Fano factors $3.25$, $4.32$, and $5.24$ at $n=50,100,200$, respectively; the corresponding simulation
+estimates are $3.21$, $4.28$, and $5.17$. Replacing this overdispersed congestion load by its mean is
+systematically optimistic.
+
+The active-count method reduces median headline error by $95.64\%$ and limits the maximum to
+$1.82\%$. At $n=100$, $a=.1$,
+$\tau=20$, $p=.3$, first-order and count errors fall to $2.23\%$ and $0.002\%$: faster
+self-correction suppresses long congestion excursions.\linelabel{line:finite-n-results-end}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_phase2_finite_n.png}
+\caption{First-order, pair, and active-count predictions against simulation. Pairwise
+dependence alone does not repair the error; retaining the random active count reduces every headline
+error below $2\%$.}
+\label{fig:finite-n}
+\end{figure}
+
+\subsection{Three roots, one finite stationary law}
+
+\linelabel{line:three-root-results-start}For $(n,a,\tau,p)=(100,.02,50,.24)$, \Cref{thm:bifurcation} returns the three
+\Cref{tab:roots} equilibria missed by single-start iteration. Folds at $p=.235225$ and $.292398$
+enclose the chosen $p$.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{All first-order equilibria at $(n,a,\tau,p)=(100,0.02,50,0.24)$.}
+\label{tab:roots}
+\begin{tabular}{rrrrl}
+\hline
+$q$ & $nq$ & $T'(q)$ & $\bar\Delta$ & classification\\
+\hline
+0.00941814 & 0.941814 & 0.742461 & 10.0974 & stable\\
+0.02423789 & 2.423789 & 1.122493 & 14.7395 & unstable\\
+0.03417361 & 3.417361 & 0.818422 & 19.1172 & stable\\
+\hline
+\end{tabular}
+\end{table}
+
+The finite chain instead has one bimodal stationary law. Closure and simulation place its modes at
+$M=2$ and $16$, around the unstable root. Eight all-correct and eight all-active runs
+($180{,}000$ slots; $20{,}000$ burn-in) give $q=.02640,.02666$ and AoII $16.549,16.689$; the
+stationary count prediction is $q=.02669$, AoII $16.675$. Initial state changes transients, not the
+long-run mixture.\linelabel{line:three-root-results-end}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_phase2_bifurcation.png}
+\caption{Equilibrium geometry and its finite-population interpretation at
+$n=100$, $a=0.02$, and $\tau=50$. (a) The first-order closure has two folds and three roots over a
+nonempty interval. (b) At $p=0.24$, the finite stationary active-count law is bimodal; the closure and
+simulation agree closely, while the mean-field roots identify the two modes and their separator.}
+\label{fig:bifurcation}
+\end{figure}
+
+\subsection{Estimator and heterogeneous-class validation}
+
+The heterogeneous grid uses $n\in\{100,200,500\}$; asymmetric fractions
+$0,.25,.50,.75,1$; symmetric transitions $.02/.02$; asymmetric transitions $.02/.10$; $\tau=8$;
+and $p=2/n$. Each point has 12 paired $140{,}000$-slot trajectories with $20{,}000$ burn-in. D\&H
+and OL-MAP share source/access streams and use only \eqref{eq:olmap}'s information.
+
+\linelabel{line:heterogeneous-results-start}Across 48 class/configuration records, median and maximum class-wise errors are $0.10\%$ and
+$1.29\%$ (maximum $n=500$ error $0.95\%$). The largest vector/balance residuals are
+$2.8\times10^{-12}$/$4.5\times10^{-16}$ and the largest Jacobian radius is $.148$. A separate
+$n=100$, 50/50, $p=.1$ diagnostic has maximum error $2.47\%$.\linelabel{line:heterogeneous-results-end}
+
+\begin{table}[tbp]
+\centering
+\caption{Representative 50/50 heterogeneous result at $n=200$, $\tau=8$, and $p=0.01$.
+Intervals are 95\% trajectory-level Student-$t$ intervals.}
+\label{tab:heterogeneous}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrr}
+\hline
+Estimator & Class & vector MF & simulation (95\% CI) & relative error & estimate-error probability\\
+\hline
+D\&H & symmetric  & 17.284 & 17.285 [17.239,17.330] & 0.001\% & 0.446\\
+D\&H & asymmetric &  4.573 &  4.581 [4.518,4.644]   & 0.188\% & 0.229\\
+OL-MAP & symmetric  & 16.919 & 16.913 [16.876,16.951] & 0.034\% & 0.443\\
+OL-MAP & asymmetric &  1.574 &  1.576 [1.572,1.579]   & 0.069\% & 0.165\\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_phase3_heterogeneity.png}
+\caption{Class-specific validation of the heterogeneous vector closure. (a) Analytical and simulated
+AoII for every class, composition, population, and estimator. (b) Absolute relative errors on a
+logarithmic scale; all are below $1.3\%$, well inside the predeclared $5\%$ $n=500$ target.}
+\label{fig:heterogeneity}
+\end{figure}
+
+\subsection{What model-aware estimation changes}
+
+Pure symmetric D\&H and OL-MAP trajectories are identical, as \Cref{lem:dh-map} predicts. In mixtures,
+OL-MAP changes asymmetric activity and hence the symmetric class's collision environment.
+
+For the asymmetric class, OL-MAP lowers paired AoII by $59.9\%$--$69.0\%$. At $n=200$, 50/50, AoII
+falls $4.581\to1.576$ and total error $.229\to.165$. Yet false alarms fall
+$.0818\to.0011$ while critical-state misses rise $.1468\to.1644$ (\Cref{fig:estimators}); lower
+average cost does not imply better rare-state detection.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_phase3_estimators.png}
+\caption{Estimator effect for the asymmetric class. (a) Paired OL-MAP change relative to D\&H; negative
+values favor OL-MAP. (b) Error decomposition at $n=200$ and 50/50 composition: teal denotes false
+alarms and red denotes missed critical states. OL-MAP nearly removes false alarms but slightly
+increases critical-state misses.}
+\label{fig:estimators}
+\end{figure}
+
+\subsection{Confirmatory protocol and fair comparators}\label{sec:confirmatory}
+
+\linelabel{line:confirmatory-protocol-start}The symmetric grid uses $a=.02$ and $n=50,100,200,500,1000$; the rate slice uses $n=100$
+and $a=.01,.02,.05,.10,.20$. Each policy is tuned on five paired $30{,}000$-slot trajectories,
+locally refined without changing seed family, then evaluated on 20 disjoint paired $100{,}000$-slot
+trajectories. Burn-ins are $5{,}000$ and $15{,}000$. Counter-based random numbers pair initial states,
+source transitions, and access uniforms; effect intervals are trajectory-level paired 95\%
+Student-$t$ intervals. Selected nonstructural thresholds are interior and evaluation seeds never enter
+tuning.\linelabel{line:confirmatory-protocol-end}
+
+Persistent reactive is the feedback-aided $\tau=1$ restriction; transition reactive attempts only in
+the source-transition slot without ACKs. Both, AoI-threshold ALOHA, random ALOHA, and a random/transition
+hybrid are tuned independently. The selected flat rule is embedded exactly in two-segment and five-bin
+age-only searches; these are local comparators, not reproductions of Nayak et al.'s full optimizer
+\cite{nayak2023decentralized}.
+
+\subsection{Where MTA is beneficial, and where the gain narrows}
+
+\begin{table}[tbp]
+\centering
+\caption{Fresh-seed comparison at $a=0.02$. Each policy is tuned independently. The final column is
+the paired relative AoII reduction of MTA against persistent reactive access.}
+\label{tab:policy-confirmatory}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rrrrrr}
+\hline
+$n$ & selected $(\tau,p)$ & MTA AoII (95\% CI) & persistent reactive AoII & AoI-threshold AoII & paired reduction (95\% CI)\\
+\hline
+50   & $(19,.12)$  &  6.053 [6.023,6.083]   &  7.825 & 13.085 & 22.63\% [22.05,23.21]\\
+100  & $(44,.11)$  & 10.999 [10.965,11.033] & 14.429 & 18.511 & 23.77\% [23.54,24.00]\\
+200  & $(74,.10)$  & 15.463 [15.442,15.484] & 19.003 & 21.647 & 18.63\% [18.46,18.80]\\
+500  & $(112,.085)$& 19.713 [19.692,19.734] & 22.475 & 23.689 & 12.29\% [12.16,12.42]\\
+1000 & $(138,.06)$ & 21.800 [21.778,21.821] & 24.267 & 24.625 & 10.17\% [10.04,10.29]\\
+\hline
+\end{tabular}}
+\end{table}
+
+\linelabel{line:regime-results-start}\Cref{tab:policy-confirmatory,fig:policy-selector}(a)--(b) confront the regime mismatch. Against
+persistent reactive and AoI-threshold access, MTA reduces AoII by $22.6$--$23.8\%$ and
+$40.6$--$53.7\%$ at $n=50$--$100$, but only $10.2\%$ and $11.5\%$ at $n=1000$. The claim is a
+finite-regime gain; all policies approach $1/(2a)=25$ as useful deliveries vanish.
+
+Across $a=.01$--$.20$, MTA's reactive reduction decreases $25.82\%\to5.25\%$. This grid-supported
+trend is empirical on the stated grid; no monotonicity law is asserted. First-order selector gaps are
+$296.9\%$, $10.36\%$, $3.69\%$, $10.17\%$, and $.39\%$; the slow-source failure is multi-root. The active-count
+selector's largest absolute gap is $1.83\%$. Its $-.18\%$ value at $a=.05$ reflects finite tuning
+noise against a finite-grid reference, not superiority to an unknown optimum.
+
+Two-segment schedules are pathwise identical to embedded flat MTA at $n=100,200,500$; five-bin
+schedules are identical at $n=200,500$. At $n=100$, richer-minus-flat is $2.50$ basis points, 95\%
+CI $[-4.40,9.40]$. This supports tested-grid parsimony, not general-policy optimality.
+\linelabel{line:regime-results-end}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.99\linewidth]{fig_phase4_policy_selector.png}
+\caption{Independently tuned confirmatory results. (a) Absolute AoII at $a=.02$; the dashed line is
+the no-transmission reference. (b) MTA's advantage is largest at small/moderate population and narrows
+with $n$. (c) The active-count correction avoids the first-order selector's multi-root failure over
+the source-rate slice. (d) Neither limited richer age-only search yields a statistically resolved
+gain. Intervals in (b)--(d) use paired evaluation trajectories.}
+\label{fig:policy-selector}
+\end{figure}
+
+\subsection{Transmission expenditure and semantically void attempts}
+
+With perfect ACKs, MTA and persistent reactive have zero void attempts, but MTA uses $2.26$--$2.50$
+attempts per correction while reactive rises $2.25\to11.87$. AoI-threshold uses $4.60$--$23.02$ and
+about half its attempts are semantically void; random ALOHA's void fraction is $50.4$--$57.5\%$.
+Decoded void packets can still reset AoI and thin later load; \eqref{eq:energy} separately charges
+feedback listening.
+
+\subsection{ACK loss, delay, and explicit recovery}
+
+\linelabel{line:ack-results-start}At fixed perfect-feedback-selected $(n,a,\tau,p)=(100,.02,44,.11)$, each of 52 feedback/policy
+settings has 20 paired $90{,}000$-slot trajectories and $15{,}000$ burn-in. Delays two/five raise AoII
+$2.42\%$/$9.44\%$ without erasure; erasures $.01,.05,.10,.20$ at zero delay raise it
+$.76\%,4.27\%,9.51\%,21.06\%$. The harshest combination
+$(\epsilon_{\rm ack},d_{\rm ack})=(.20,5)$ raises AoII by $30.07\%$, attempts per semantic
+correction from $2.42$ to $5.45$, the semantically void fraction from zero to $25.69\%$, and
+gateway/device-belief disagreement from zero to $11.66\%$.
+
+A perfect 50-slot beacon recovers $1.66$ AoII slots [1.61,1.71] at $(.20,2)$ and $1.76$
+[1.71,1.81] at $(.20,5)$; the latter costs $8.41\times10^{-4}$ normalized energy per device-slot.
+Recovery is partial and idealized, but quantifies that ACKs are load-bearing.\linelabel{line:ack-results-end}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.99\linewidth]{fig_phase4_ack_energy.png}
+\caption{Feedback and energy diagnostics. (a) AoII degradation at the perfect-ACK-selected MTA
+parameters. (b) AoII recovered by an ideal 50-slot resynchronization beacon. (c) Attempts per semantic
+correction under perfect ACKs; the logarithmic scale exposes persistent-reactive congestion at large
+$n$. (d) A void attempt means the gateway is already correct, not that the packet has no future
+contention effect. Intervals are trajectory-level 95\% intervals.}
+\label{fig:ack-energy}
+\end{figure}
+
+\subsection{Critical-event reliability is a separate objective}
+
+For $(a_{01},a_{10})=(.02,.10)$, $n=100$, and $(w_0,w_1)=(1,5)$, candidates use five
+$50{,}000$-slot tuning runs and 30 disjoint $120{,}000$-slot evaluation runs (burn-ins $8{,}000$ and
+$20{,}000$). Only complete post-burn events enter denominators; open events are right-censored.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Critical-event decomposition. Miss and onset columns are percentages; delay is conditional
+on detection. Every row is selected without using its 30 evaluation trajectories.}
+\label{tab:event-confirmatory}
+\begin{tabular}{@{}p{2.0cm}c*{6}{r}@{}}
+\hline
+\shortstack[l]{Policy/\\objective} & $(\tau,p)$ & AoII & $\eta$ & $\eta_0$ & $\rho_1$ & delay & \shortstack{FA\\time}\\
+\hline
+MTA/cost   & $(16,.18)$ &  6.332 & 84.20 & 89.69 &  6.12 & 11.84 &  5.26\\
+MTA/miss   & $(1,.05)$  &  9.289 & 74.33 & 87.36 & 14.92 &  3.28 & 12.60\\
+AoI/cost   & $(12,.01)$ & 12.223 & 80.79 & 96.34 & 16.15 &  1.41 & 13.52\\
+\shortstack[l]{Random/\\cost}& $(1,.01)$  & 12.273 & 80.83 & 96.41 & 16.16 &  1.36 & 13.53\\
+\hline
+\end{tabular}
+\end{table}
+
+\linelabel{line:event-results-start}Cost-selected MTA has lowest weighted AoII but misses $84.20\%$ of completed events and $89.69\%$
+conditional on onset-zero. Miss tuning selects $(\tau,p)=(1,.05)$, reduces unconditional miss by
+$9.87$ points [9.82,9.92], and shortens delay $11.84\to3.28$ slots, at costs of $2.957$
+[2.937,2.977] weighted-AoII slots and $.006755$ normalized energy per device-slot. Even then,
+$74.33\%$ of events are missed, so none of the tested policies is a reliable alarm mechanism.
+
+Already-one onsets comprise $6.12\%$--$16.16\%$ of completed events and therefore cannot be
+neglected. AoI/random access benefit in unconditional miss partly from more false-alarm
+time; their onset-zero misses exceed $96\%$. The conclusion is AoII--detection decoupling, not an
+event-reliability gain.\linelabel{line:event-results-end}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.99\linewidth]{fig_phase4_event_tradeoff.png}
+\caption{Critical-event trade-offs on independently evaluated policies. (a) Weighted AoII versus
+unconditional event miss; marker area is proportional to normalized energy and gray points are other
+evaluated nondominated candidates. (b) Conditional miss and onset state explain why unconditional
+miss alone is misleading. Error bars are trajectory-level 95\% intervals.}
+\label{fig:event-tradeoff}
+\end{figure}
+
+\subsection{Boundaries of the empirical claims}
+
+The study covers finite candidate grids, an age-only local richer search, fixed-policy ACK impairment,
+an ideal recovery beacon, and one asymmetric event case. Outcome-aware inference, uplink erasures,
+capture, and multi-packet reception remain outside scope. Within it, selection is tested where first
+order fails; policies are independently tuned; and energy, feedback, and event objectives are
+replicated separately.
+
+OpenAI Codex assisted with initial scaffolding and refactoring of simulation and validation modules.
+The authors reviewed each affected module. Correctness was assessed through 53 unit,
+property, and regression tests, exact transition-matrix checks, separated tuning/evaluation seeds,
+and raw-to-summary reconstruction. Monte Carlo observations were generated by the included
+deterministic scripts, not by a generative model.
+\end{revision}

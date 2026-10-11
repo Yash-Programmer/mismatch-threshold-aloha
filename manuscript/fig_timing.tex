@@ -1,0 +1,25 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  stage/.style={draw, rounded corners=2pt, align=center, text width=3.8cm,
+                minimum height=1.15cm, inner sep=4pt, font=\small},
+  arrow/.style={->, line width=0.65pt}
+]
+\node[stage] (source) {1. Source transition\\$X_i(t-1)\to X_i(t)$};
+\node[stage, right=3mm of source] (pre) {2. Pre-access age\\compute and charge $\Delta_i^-(t)$};
+\node[stage, right=3mm of pre] (access) {3. Access decision\\test $\Delta_i^-(t)\ge\tau$};
+\node[stage, below=5mm of access] (channel) {4. Collision channel\\resolve $G_i(t)$};
+\node[stage, left=3mm of channel] (estimate) {5. Estimate update\\compute $\hat X_i(t)$};
+\node[stage, left=3mm of estimate] (post) {6. Post-access state\\store $\Delta_i^+(t)$ for $t+1$};
+\draw[arrow] (source) -- (pre);
+\draw[arrow] (pre) -- (access);
+\draw[arrow] (access) -- (channel);
+\draw[arrow] (channel) -- (estimate);
+\draw[arrow] (estimate) -- (post);
+\end{tikzpicture}%
+\caption{Canonical within-slot timing. A unique success in step 4 updates the estimate in step 5
+and forces $\Delta_i^+(t)=0$ in step 6; a source change in the following slot then produces
+$\Delta_i^-(t+1)=1$.}
+\label{fig:timing}
+\end{figure}

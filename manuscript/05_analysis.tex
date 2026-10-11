@@ -1,0 +1,319 @@
+\begin{revision}
+\section{Analysis}\label{sec:analysis}
+
+We distinguish the exact tagged chain, a possibly multi-root independence closure, and the unique
+stationary law of the finite network. Scalar/finite-count results use symmetric flip probability $a$;
+the final subsection adds asymmetric classes and estimator memory. Write
+$\Delta_i(t):=\Delta_i^-(t)$.
+
+\subsection{Timing-consistent single-device chain}
+
+Let $P_s$ be the conditional probability that an attempted packet is the unique attempt in its slot,
+let $s=pP_s$ be the probability that an active mismatch is successfully delivered, and define
+\begin{equation}\label{eq:beta}
+ x=1-a,\qquad \beta=(1-s)x,\qquad r=x^{\tau-1},\qquad C=\frac{r}{1-\beta}.
+\end{equation}
+The nonzero transitions of the pre-access chain are
+\begin{align}
+P_{0,0}&=1-a,&P_{0,1}&=a,\nonumber\\
+P_{k,0}&=a,&P_{k,k+1}&=1-a, &&1\le k<\tau,\nonumber\\
+P_{k,0}&=s(1-a)+(1-s)a,&P_{k,1}&=sa, &&k\ge\tau,\nonumber\\
+P_{k,k+1}&=(1-s)(1-a),&&& k\ge\tau.
+\label{eq:transitions}
+\end{align}
+The $k\to1$ transition is a success that clears $\Delta^+$ followed by a next-slot source flip.
+
+\begin{proposition}[Stationary law]\label{prop:stationary}
+For $0<a<1$, integer $\tau\ge1$, and $0\le s\le1$, the chain in
+\eqref{eq:transitions} has stationary probabilities
+\begin{align}
+u_k&=u_1x^{k-1}, &&1\le k\le\tau,\qquad
+u_k=u_\tau\beta^{k-\tau}, &&k\ge\tau,\label{eq:stationary}\\
+u_1&=\frac{a}{2-sC},&
+u_0&=\frac{1-saC}{2-sC}.\label{eq:u1u0}
+\end{align}
+Its active probability is
+\begin{equation}\label{eq:rhoA}
+\rho_A(s)=u_1C
+=\frac{ar}{2a+\{2(1-a)-r\}s}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For $2\le k\le\tau$, the only entrance to $k$ is an advance from $k-1$, which gives
+$u_k=xu_{k-1}$. Above the threshold the same balance gives $u_k=\beta u_{k-1}$.
+State one receives mass $au_0+sa\rho_A$, and $\rho_A=u_1C$. Substitution into that
+balance and normalization of the finite silent band and geometric active tail gives
+\eqref{eq:u1u0}. The compact form in \eqref{eq:rhoA} follows after using
+$1-\beta=a+s(1-a)$.
+\end{proof}
+
+\begin{proposition}[Single-device rewards]\label{prop:metrics}
+For a given $s$, the stationary mean pre-access AoII is
+\begin{equation}\label{eq:avgaoii}
+\bar\Delta(s)=u_1\sum_{k=1}^{\tau-1}kx^{k-1}
++u_\tau\left(\frac{\tau}{1-\beta}+\frac{\beta}{(1-\beta)^2}\right).
+\end{equation}
+Under first-order independence with attempt probability $q$, the corresponding throughput is
+\begin{equation}\label{eq:Sclosed}
+S=nq(1-q)^{n-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation \eqref{eq:avgaoii} is $\sum_kku_k$, split into a finite silent sum and a
+geometric active tail. Equation \eqref{eq:Sclosed} counts the $n$ disjoint events in which one tagged
+device attempts and every other device remains silent.
+\end{proof}
+
+\begin{corollary}[No-transmission reference]\label{cor:floor}
+At $s=0$, $\bar\Delta=1/(2a)$, independent of $n$ and $\tau$.
+\end{corollary}
+\begin{proof}
+At $s=0$, \eqref{eq:u1u0} gives $u_0=1/2$ and
+$u_k=ax^{k-1}/2$; summing $ku_k$ gives $1/(2a)$.
+\end{proof}
+
+The fresh-onset approximation
+\begin{equation}\label{eq:mepclosed}
+\eta_{\rm onset}=1-r\frac{s}{s+(1-s)a}.
+\end{equation}
+applies only when an event opens a mismatch while the gateway holds the noncritical state. It is not
+used for asymmetric or already-wrong-onset events, which are measured directly.
+
+\subsection{Ergodicity of the finite network}
+
+\linelabel{line:ergodicity-start}
+\begin{theorem}[Finite-network ergodicity]\label{thm:ergodicity}
+Fix finite $n$ and $\tau$, $0<a<1$, and $0<p<1$. On its natural reachable state space, the
+finite-network chain $(\boldsymbol X,\boldsymbol{\hat X},\boldsymbol\Delta^+)$ is irreducible,
+aperiodic, and positive recurrent. It has a unique stationary distribution, its stationary AoII first
+moment is finite, and the time averages in \eqref{eq:cost} and \eqref{eq:throughput} exist almost surely.
+\end{theorem}
+\begin{proof}
+Let $\mathcal C$ be the finite set in which every source equals its estimate and every post-access age
+is zero. From a state with $m$ mismatches, all mismatched sources flip and all matched sources stay in
+the next source transition with probability
+$a^m(1-a)^{n-m}\ge\epsilon:=\min\{a,1-a\}^n>0$. On this event every pre-access age is
+zero, no attempt is permitted, and the chain enters $\mathcal C$. Thus the return time to
+$\mathcal C$ is dominated by a geometric random variable.
+
+Every state in $\mathcal C$ communicates with the all-zero correct state: a source whose held estimate
+is one can be kept at zero until it is active and then be the sole successful attempt, an event of
+positive probability because $0<a,p<1$. Prescribed finite source and access sequences give
+irreducibility on the reachable class. The all-zero correct state has a self-loop of probability
+$(1-a)^n$, proving aperiodicity. Uniform geometric return to the finite set $\mathcal C$ proves
+positive recurrence. Between returns, an age grows by at most one per slot, so the same geometric
+bound makes its stationary first moment finite. The countable-state ergodic theorem then gives the
+almost-sure limits.
+\end{proof}
+\linelabel{line:ergodicity-end}
+
+The interior condition on $p$ is used for irreducibility of the labelled chain. Boundary policies
+$p\in\{0,1\}$ are evaluated separately or by continuity; they are not needed for
+\Cref{thm:ergodicity}.
+
+\subsection{All first-order equilibria and their folds}
+
+Under the first-order decoupling, an active attempt succeeds when the other $n-1$ devices do not
+attempt. Hence
+\begin{equation}\label{eq:fixedpoint}
+P_s=(1-q)^{n-1},\qquad s=p(1-q)^{n-1},\qquad q=p\rho_A(s).
+\end{equation}
+Write $B=2(1-a)-r$. Substitution of \eqref{eq:rhoA} into \eqref{eq:fixedpoint} gives the exact scalar
+map for this closure,
+\begin{equation}\label{eq:Tmap}
+T(q)=\frac{par}{2a+Bp(1-q)^{n-1}},\qquad q=T(q).
+\end{equation}
+The following result characterizes all admissible fixed points.
+
+\linelabel{line:bifurcation-start}
+\begin{theorem}[Mean-field bifurcation]\label{thm:bifurcation}
+Assume $n\ge3$ and $0<a<1/2$, so $B>0$. The equilibrium set of
+\eqref{eq:Tmap} is the zero set of
+\begin{equation}\label{eq:Fresidual}
+F(q;p)=par-2aq-Bpq(1-q)^{n-1},
+\end{equation}
+and its positive-access part is parameterized by
+\begin{equation}\label{eq:pofq}
+p(q)=\frac{2aq}{ar-Bq(1-q)^{n-1}}.
+\end{equation}
+There are at most three equilibria. Every interior fold satisfies
+\begin{equation}\label{eq:fold}
+ar=B(n-1)q^2(1-q)^{n-2}.
+\end{equation}
+The right-hand shape has its unique maximum at $q=2/n$. A fold is physically admissible when the
+denominator in \eqref{eq:pofq} is positive and $0<p(q)\le1$. If two admissible folds have access
+probabilities $p_L<p_U$, then $p_L<p<p_U$ gives three roots. The outer roots are locally stable under
+the map \eqref{eq:Tmap}; the middle root is unstable.
+\end{theorem}
+\begin{proof}
+Cross-multiplication gives \eqref{eq:Fresidual}. Its derivative at fixed $p$ is
+\[
+F_q=-2a-Bp(1-q)^{n-2}(1-nq).
+\]
+It is negative for $q\le1/n$. For $q>1/n$, its only positive bump is proportional to
+$(nq-1)(1-q)^{n-2}$, which has one maximum at $q=2/n$. Thus $F_q$ has at most two
+zeros and $F$ at most three. Solving $F=0$ for $p$ gives \eqref{eq:pofq}; imposing
+$F=F_q=0$ gives \eqref{eq:fold}. The fold shape $q^2(1-q)^{n-2}$ increases up to
+$2/n$ and decreases afterward.
+
+At an equilibrium, differentiation of \eqref{eq:Tmap} and use of $q=T(q)$ give
+\begin{equation}\label{eq:slope}
+T'(q)=\frac{B(n-1)q^2(1-q)^{n-2}}{ar}.
+\end{equation}
+It equals one at a fold, exceeds one between the fold locations, and is below one outside them. Since
+it is nonnegative, this proves the local stability classification.
+\end{proof}
+\linelabel{line:bifurcation-end}
+
+\begin{remark}[Three-root example]\label{rem:three-root}
+For $n=100$, $a=0.02$, $\tau=50$, and $p=0.24$, the roots are
+$q=0.0094181445$, $0.0242378914$, and $0.0341736057$. Their slopes are
+$0.742461$, $1.122493$, and $0.818422$, respectively. The first and third are stable and the second
+is unstable. The physical folds are $(q,p)=(0.01315215,0.29239767)$ and
+$(0.02883814,0.23522525)$. All computed fixed-point residuals are below $8\times10^{-17}$.
+\end{remark}
+
+Although \eqref{eq:Sclosed} is maximized at $q=1/n$, MTA constrains $q$ to an equilibrium branch and
+finite-network AoII also reflects load fluctuations. Throughput and AoII are therefore evaluated as
+distinct objectives on every branch or finite-count stationary law.
+
+\subsection{Exact finite occupancy reference}
+
+Let $Z_i=\min\{\Delta_i,\tau\}$, with $Z_i=\tau$ representing the entire active band, and define
+$\boldsymbol C=(C_0,\ldots,C_\tau)$ as the counts in these categories.
+
+\begin{proposition}[Exact exchangeable occupancy chain]\label{prop:occupancy}
+For homogeneous symmetric devices, $\boldsymbol C$ is an exact finite Markov chain with
+$\binom{n+\tau}{\tau}$ states. Its stationary distribution and the exact finite-network first moment
+of pre-access AoII can be obtained without truncating the active ages.
+\end{proposition}
+\begin{proof}
+Given $\boldsymbol C$, the probability of a unique attempt depends only on $C_\tau$. Every silent
+category has a fixed two-way source transition, and all active ages have identical success,
+self-correction, and persistence probabilities. Hence the occupancy process is Markov.
+
+To recover the reward, let $S_A$ be the sum of active ages. In a detailed transition event from
+$\boldsymbol c$ to $\boldsymbol d$, let $K$ old active devices persist and $L$ silent devices enter the
+active band. Exchangeability makes the persisting subset uniform, so
+\begin{equation}\label{eq:affine-moment}
+\mathbb E[S_A'\mid\boldsymbol c,S_A,\text{event}]
+=\frac{K}{c_\tau}S_A+K+\tau L,
+\end{equation}
+with the ratio defined as zero when $c_\tau=0$. If $\boldsymbol\pi$ is the occupancy stationary law
+and $m_{\boldsymbol d}=\mathbb E[S_A\mathbf1\{\boldsymbol C=\boldsymbol d\}]$, averaging
+\eqref{eq:affine-moment} gives a finite affine system $\boldsymbol m=R\boldsymbol m+\boldsymbol b$.
+Each unit of carried active age survives one step only if its source does not self-correct, with
+probability at most $1-a<1$. The age-mass operator is therefore contractive and
+$\operatorname{spr}(R)<1$, so the system has a unique solution.
+Adding the known silent reward $\sum_{k<\tau}kc_k$ and dividing by $n$ gives the exact mean AoII.
+\end{proof}
+
+The combinatorial exact chain is a small-system reference; automated one- and two-device checks agree
+to at least nine decimal places.
+
+\subsection{Scalable active-count correction}
+
+A labelled-pair closure on $\{0,\ldots,\tau-1,A\}^2$ is exact at $n=2$, but its pair statistic is a
+closure prediction rather than the empirical pair statistic of the finite network. We instead retain
+the whole active-count fluctuation.
+
+\linelabel{line:active-count-start}
+Let $M$ be the number of active devices and let $b$ approximate the probability that an inactive
+device enters the active band in the next slot. Conditional on $M=m$, the exact probability of one
+successful attempt is
+\begin{equation}\label{eq:hm}
+h_m=mp(1-p)^{m-1}.
+\end{equation}
+With no success, the number of old active devices that survive source self-correction is
+$\operatorname{Bin}(m,1-a)$; with one success it is
+$\operatorname{Bin}(m-1,1-a)$. New entries are approximated by
+$\operatorname{Bin}(n-m,b)$. These convolutions define an $(n+1)$-state transition matrix for $M$.
+When $\tau=1$, the inactive-to-active entry probability for a device that was inactive before the
+slot is exactly $b=a$. A device decoded successfully in that slot is a separate branch: after the
+post-access source transition it re-enters the active set with probability $a$. Including this
+successful-device branch makes the count transition exact. Thus the entry equation below is stated
+only for $\tau>1$; applying it at $\tau=1$ would incorrectly fold successful-device re-entries into
+the inactive-device hazard.
+
+The entry hazard is not fitted to simulation. Let $\rho=\mathbb E[M]/n$ and
+$\sigma=\mathbb E[h_M]/n$. State-one balance and normalization over the deterministic silent-age
+progression give
+\begin{equation}\label{eq:entryclosure}
+u_1=\frac{a(1-\rho+\sigma)}{2-r},\qquad
+b=\frac{u_1r}{1-\rho},\qquad \tau>1.
+\end{equation}
+For $\tau=1$, the implementation sets $b=a$ and applies the separate successful-device re-entry
+branch described above; for $\tau>1$, it solves \eqref{eq:hm}--\eqref{eq:entryclosure} to tolerance.
+The active-age reward is then recovered by \eqref{eq:affine-moment}. The method is exact at
+$\tau=1$; for $\tau>1$, only the common entry hazard is approximate. Algorithm~\ref{alg:design}
+and the supplied implementation use this conditional rule.\linelabel{line:active-count-end}
+
+\subsection{Estimator-aware heterogeneous classes}\label{sec:heterogeneous-analysis}
+
+We first delimit D\&H under the last-delivered-state/elapsed-time information set.
+
+\linelabel{line:estimator-lemma-start}
+\begin{lemma}[D\&H--MAP equivalence]\label{lem:dh-map}
+For a symmetric binary source with $0<a<1/2$, D\&H and OL-MAP make the same decision at every finite
+elapsed time when both condition only on the last delivered state and elapsed time.
+\end{lemma}
+\begin{proof}
+If the last delivered state is $z$, then after $d$ transitions
+\begin{equation}\label{eq:dh-map-equivalence}
+ \Pr(X(t+d)=z\mid X(t)=z)=\frac{1+(1-2a)^d}{2}>\frac12.
+\end{equation}
+Thus $z$ is the unique MAP decision for every finite $d$. The result does not include idle or collision
+observations, whose distribution may depend on private mismatch states.
+\end{proof}
+\linelabel{line:estimator-lemma-end}
+
+For an asymmetric persistent class, \eqref{eq:olmap} converges to the stationary majority. Starting
+from the minority state, let $h_c$ be its first selection time; for
+$(a_{01},a_{10})=(0.02,0.10)$, $h_c=8$, whereas D\&H holds a delivered one indefinitely.
+
+Fix the all-other-devices-silent probability $P_{s,c}$ and let $s_c=p_cP_{s,c}$. The class chain keeps
+\begin{equation}\label{eq:class-state}
+ Y_c=(X_c,Z_c,L_c,K_c),\qquad K_c=\min\{\Delta_c,\tau_c\},
+\end{equation}
+where $Z_c$ is the last delivery. D\&H needs no elapsed phase; OL-MAP caps $L_c$ at its exact
+decision-stabilization phase. Consistent states have $K_c=0$ exactly when the estimate is correct.
+
+\begin{proposition}[Exact local class reward]\label{prop:class-chain}
+For fixed $0<s_c<1$, a persistent binary class under D\&H or OL-MAP has a finite irreducible chain on
+\eqref{eq:class-state}. Its stationary active fraction $\rho_c(P_{s,c})$, estimation-error
+probabilities, and exact mean pre-access AoII can be computed without truncating the active age.
+\end{proposition}
+\begin{proof}
+Source transitions, estimator-memory updates, and the success/failure branch define a finite
+row-stochastic matrix $P_c(s_c)$ on the categories in \eqref{eq:class-state}. Positive source and
+success/failure probabilities connect its reachable class and provide a self-loop. For the unbounded
+reward, let $m_j$ be the stationary age mass in active state $j$. A persistent active mismatch maps
+age $D$ to $D+1$; a new entrant has known age $\tau_c$. Therefore the vector of active age masses obeys
+$\boldsymbol m=C_c\boldsymbol m+\boldsymbol b_c$, the class analogue of
+\eqref{eq:affine-moment}. Because both class transition probabilities are positive, each unit of
+carried active age survives with probability at most
+$1-\min\{a_{01,c},a_{10,c}\}<1$. Hence $\operatorname{spr}(C_c)<1$, and the unique solution recovers
+the active reward. Silent-category ages are already known exactly.
+\end{proof}
+
+\linelabel{line:vector-closure-start}Partition the population into $C$ classes with counts $n_c$ and per-device attempt probabilities
+$q_c=p_c\rho_c$. First-order independence yields
+\begin{align}
+ P_{s,c}(\boldsymbol q)
+ &= (1-q_c)^{n_c-1}\prod_{d\ne c}(1-q_d)^{n_d},\label{eq:class-silence}\\
+ T_c(\boldsymbol q)
+ &=p_c\rho_c(P_{s,c}(\boldsymbol q)),\qquad q_c=T_c(\boldsymbol q),\label{eq:vector-fp}\\
+ S&=\sum_{c=1}^{C}n_cq_cP_{s,c}.\label{eq:class-throughput}
+\end{align}
+The derivative $\rho_c'=d\rho_c/dP_{s,c}$ is obtained by differentiating stationary balance:
+if $\boldsymbol\pi_cP_c=\boldsymbol\pi_c$, then
+$\dot{\boldsymbol\pi}_c(I-P_c)=\boldsymbol\pi_c\dot P_c$ with
+$\dot{\boldsymbol\pi}_c\boldsymbol1=0$. Hence the Jacobian of \eqref{eq:vector-fp} is
+\begin{equation}\label{eq:vector-jacobian}
+ J_{cd}=p_c\rho_c'
+ \left[-\frac{(n_d-\mathbf1\{c=d\})P_{s,c}}{1-q_d}\right].
+\end{equation}
+An equilibrium is locally attracting under simultaneous iteration when $\operatorname{spr}(J)<1$.
+This tests the closure, not uniqueness of the finite-network stationary law; the implemented Jacobian
+matches centered finite differences.\linelabel{line:vector-closure-end}
+\end{revision}

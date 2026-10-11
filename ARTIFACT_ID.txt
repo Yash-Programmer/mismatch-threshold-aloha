@@ -1,0 +1,5 @@
+artifact_version=v1.0.0-r2
+manifest_sha256=d8cb79dd79a055d40104330a43c650e3f1fe6194d4ee209ce7616b564f57ffb6
+artifact_id=mta-r2-d8cb79dd79a055d4
+distribution=editorial-manager-supplementary-material
+public_doi=NOT_CLAIMED
